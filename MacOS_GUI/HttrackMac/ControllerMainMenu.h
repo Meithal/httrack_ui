@@ -102,7 +102,7 @@ enum {
 }
 @end
 
-@interface ProjectsOutlineView: NSOutlineView
+@interface ProjectsOutlineView: NSOutlineView<NSMenuItemValidation>
 {
     IBOutlet ControllerMainMenu* _mainController;
 }

@@ -489,7 +489,7 @@ static NSToolbarItem* g_sep;
 - (BOOL)outlineView:(NSOutlineView *)outlineView isItemExpandable:(MyDirectoryElements *)item {
     if(item.class == MyDowloadableFile.class) // ou != MyDirectoryElements.class
         return NO;
-    NSLevelIndicatorCell * c;
+
     return item.directories.count || item.files.count;
 }
 
@@ -588,6 +588,17 @@ static NSToolbarItem* g_sep;
 }
 -(ControllerMainMenu*)mainController {
     return _mainController;
+}
+-(IBAction)toggleHeadersVisible:(id)sender {
+    if([self headerView] == nil) {
+        [self setHeaderView:[[[NSTableHeaderView alloc] init] autorelease] ];
+    } else {
+        [self setHeaderView:nil]; // we suppose it is auto released
+    }
+}
+- (BOOL)validateMenuItem:(NSMenuItem *)menuItem {
+    [menuItem setState:[self headerView] != nil];
+    return true;
 }
 @end
 
