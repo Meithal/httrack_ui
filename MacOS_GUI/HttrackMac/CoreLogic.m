@@ -95,6 +95,8 @@ static int __cdecl my_loop(t_hts_callbackarg * carg, httrackp * opt, lien_back *
         /// met a jour les avancements
         if(back) {
             BOOL changed = NO;
+            NSURL * default_url = [[NSUserDefaults standardUserDefaults] URLForKey:PREFERENCE_default_save_folder];
+
             for(int i = 0; i < back_max; i++) {
                 if(back[i].r.soc == INVALID_SOCKET)
                     continue;
@@ -109,13 +111,14 @@ static int __cdecl my_loop(t_hts_callbackarg * carg, httrackp * opt, lien_back *
 
                 float ratio = (float)back[i].r.size / back[i].r.totalsize; /// division par 0 verifiee plus haut
                 NSArray<NSString*>* components = [[NSString stringWithUTF8String:(char*)back[i].url_sav+opt->path_log.length_] pathComponents];
-                
+                TYPED_CONTAINER(NSArray,NSString*)* components2 = [[NSString stringWithUTF8String:(char*)back[i].url_sav+[[default_url path] lengthOfBytesUsingEncoding:NSUTF8StringEncoding]+1] pathComponents]; // +1 car le / terminal du dossier n'est pas stocké par NSURL
+
                 struct tm buffer;
                 struct tm *tm_s = convert_time_rfc822(&buffer, back[i].r.lastmodified);
                 time_t t = mktime(tm_s);
                 NSDate* nsd = [[NSDate alloc] initWithTimeIntervalSince1970:t];
                 
-                MyDowloadableFile* f = [ModelsApp addPathComponents:components toArborescence:[s_logic websites] atCompletePath:[NSString stringWithUTF8String:back[i].url_sav] createdAt:[nsd autorelease]];
+                MyDowloadableFile* f = [ModelsApp addPathComponents:components2 toArborescence:[s_logic websites] atCompletePath:[NSString stringWithUTF8String:back[i].url_sav] createdAt:[nsd autorelease]];
                 
                 changed = [f updateAdvancement:ratio];
             }
@@ -147,10 +150,15 @@ static void __cdecl my_filesave(t_hts_callbackarg * carg, httrackp * opt, const 
     if(0)
     printf("TOTO my_filesave %s\n", file);
     
+    NSURL * default_url = [[NSUserDefaults standardUserDefaults] URLForKey:PREFERENCE_default_save_folder];
+
     TYPED_CONTAINER(NSArray,NSString*)* components = [[NSString stringWithUTF8String:(char*)file+opt->path_log.length_] pathComponents];
+    TYPED_CONTAINER(NSArray,NSString*)* components2 = [[NSString stringWithUTF8String:(char*)file+[[default_url path] lengthOfBytesUsingEncoding:NSUTF8StringEncoding]+1] pathComponents]; // +1 car le / terminal du dossier n'est pas stocké par NSURL
     NSString *sfile = [NSString stringWithUTF8String:file];
     
-    if([components count] < 2)
+    //[default_url relative]
+
+    if([components2 count] < 3)
         return; /// on veut pas sauvegarder les fichiers d'intendance qui se trouvent a la racine
     
     [[NSOperationQueue mainQueue] addOperationWithBlock:^{
@@ -159,7 +167,7 @@ static void __cdecl my_filesave(t_hts_callbackarg * carg, httrackp * opt, const 
         NSError*error;
         NSDate* createdAt = [[[NSFileManager defaultManager] attributesOfItemAtPath:[NSString stringWithCString:file encoding:NSUTF8StringEncoding] error:&error] valueForKey:NSFileCreationDate];
 
-        MyDowloadableFile* f = [ModelsApp addPathComponents:components toArborescence:s_logic.websites atCompletePath:sfile createdAt:createdAt];
+        MyDowloadableFile* f = [ModelsApp addPathComponents:components2 toArborescence:s_logic.websites atCompletePath:sfile createdAt:createdAt];
         
         [f updateAdvancement:1];
 
@@ -225,6 +233,9 @@ static int my_xfrstatus(t_hts_callbackarg * carg, httrackp * opt, lien_back* bac
     float ratio = (float)back->r.size / back->r.totalsize; /// division par 0 verifiee plus haut
     NSArray<NSString*>* components = [[NSString stringWithUTF8String:(char*)back->url_sav+opt->path_log.length_] pathComponents];
     
+    NSURL * default_url = [[NSUserDefaults standardUserDefaults] URLForKey:PREFERENCE_default_save_folder];
+    TYPED_CONTAINER(NSArray,NSString*)* components2 = [[NSString stringWithUTF8String:(char*)back->url_sav+[[default_url path] lengthOfBytesUsingEncoding:NSUTF8StringEncoding]+1] pathComponents]; // +1 car le / terminal du dossier n'est pas stocké par NSURL
+
     struct tm buffer;
     struct tm *tm_s = convert_time_rfc822(&buffer, back->r.lastmodified);
     time_t t = mktime(tm_s);
@@ -333,7 +344,7 @@ void buildDirTreeFromHttrack(MyDirectoryElements * dir, NSURL * adress) {
     return _httrack_opt;
 }
 #pragma mark initHttrack
--(void)initHttrack {
+-(void)initHttrack:(NSString*)url {
     [self setLogLevel:CORELOGIC_LOG_NONE];
     
     hts_init(); // ensure that openSSLctx is initialized
@@ -350,7 +361,10 @@ void buildDirTreeFromHttrack(MyDirectoryElements * dir, NSURL * adress) {
     _httrack_opt->log = stdout;
     _httrack_opt->errlog = stderr;
     _httrack_opt->flush = 1;
-    _httrack_opt->debug = LOG_ERROR;
+    _httrack_opt->debug = LOG_DEBUG;
+    /// profondeur liens externes
+    _httrack_opt->extdepth = 1;
+    _httrack_opt->nearlink = 1;
 #if HTTRACK_WANT_VERBOSE
     _httrack_opt->debug = LOG_TRACE;
     _httrack_opt->verbosedisplay = 1;
@@ -360,9 +374,10 @@ void buildDirTreeFromHttrack(MyDirectoryElements * dir, NSURL * adress) {
     
     // On recupere le HOME sur mac
     NSUserDefaults* defaults = [NSUserDefaults standardUserDefaults];
-    NSURL * url = [defaults URLForKey:PREFERENCE_default_save_folder];
+    NSURL * default_url = [defaults URLForKey:PREFERENCE_default_save_folder];
+    NSString* fpath =[[[[default_url path] stringByAppendingString:@"/"] stringByAppendingString:url] stringByAppendingString:@"/"];
 
-    StringMemcpy(_httrack_opt->path_html, [([[url path] stringByAppendingString:@"/"]) UTF8String], [[url path] length] + 1);
+    StringMemcpy(_httrack_opt->path_html, [fpath UTF8String], [fpath length]);
     StringCopyS(_httrack_opt->path_log, _httrack_opt->path_html);
     StringCopyN(_httrack_opt->path_html_utf8, StringBuff(_httrack_opt->path_html), StringLength(_httrack_opt->path_html));
     
@@ -402,7 +417,7 @@ void buildDirTreeFromHttrack(MyDirectoryElements * dir, NSURL * adress) {
     if(_httrack_opt != nil)
         return;
     
-    [self initHttrack];
+    [self initHttrack:url];
     
     NSBlockOperation * operation = [NSBlockOperation blockOperationWithBlock:^{
         int status = httpmirror([url UTF8String], _httrack_opt);

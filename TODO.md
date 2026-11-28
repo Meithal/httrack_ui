@@ -35,8 +35,10 @@ Bugs
 - [ ] Sur theoldnet.com, un fichier html.tmp s'affiche comme complété alors qu'il n'est pas encore téléchargé
 - [x] Corruption de données dans les statistiques de téléchargement
 - [ ] Plein de warnings quand on ouvre une webview
-- [ ] Redémarrer le télechargement laisse un fichier dans le backing
-- [ ] Certains fichiers peuvent apparaitre deux fois dans l'outline, surement si ils existaient deja sur le disque dur et qu'ils ont été trouvés a nouveau par le parsing. Arrive pour un .zip qui se trouve transformé en dossier et qu'il n'esgt pas possible de facilement supprimmer. Chercher "Unable to save file"
+- [ ] Redémarrer le télechargement laisse un fichier dans le backing : Certains fichiers peuvent apparaitre deux fois dans l'outline, surement si ils existaient deja sur le disque dur et qu'ils ont été trouvés a nouveau par le parsing. Arrive pour un .zip qui se trouve transformé en dossier et qu'il n'esgt pas possible de facilement supprimmer. Chercher "Unable to save file"
+- [x] Dans notre WKWebView, si on clicque sur un lien qui mène à un dossier, tester <dossier>/index.html au lieu de simplement ne rien faire, permet de naviguer de l'index httrack vers les divers sites.
+- [ ] En clonant grabag.free.fr, le lien vers Forums ne provoque pas de navigation.
+
 Taches
 ---
 
@@ -190,6 +192,8 @@ Taches
 - [ ] ... Immediatement telecharger le favicon
 - [ ] ... Enlever ceux que httrack ne juge pas comme etant des sites web
 - [ ] Le bouton bleu lance tous les telechargements en meme temps
+- [x] Par defaut télécharger chaque lien externe référencé sur les pages, mais juste cette page, ne pas télécharger tout le site
+- [x] ... Créer un dossier idoine pour chaque "projet" de la sorte qui contiendrait son hts-cache 
 
 Plus tard
 ---

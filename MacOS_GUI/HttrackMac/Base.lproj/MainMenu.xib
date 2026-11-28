@@ -1264,22 +1264,22 @@ DQ
         </customObject>
         <customObject id="YmQ-IQ-Bgp" customClass="CoreLogic"/>
         <customView id="zzu-eL-N6O" userLabel="MyLinksDrawerContents">
-            <rect key="frame" x="0.0" y="0.0" width="821" height="339"/>
+            <rect key="frame" x="0.0" y="0.0" width="984" height="339"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <splitView fixedFrame="YES" dividerStyle="paneSplitter" vertical="YES" translatesAutoresizingMaskIntoConstraints="NO" id="7mp-kW-WY7">
-                    <rect key="frame" x="0.0" y="0.0" width="821" height="339"/>
+                    <rect key="frame" x="0.0" y="0.0" width="984" height="339"/>
                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                     <subviews>
                         <scrollView fixedFrame="YES" autohidesScrollers="YES" horizontalLineScroll="24" horizontalPageScroll="10" verticalLineScroll="24" verticalPageScroll="10" usesPredominantAxisScrolling="NO" id="np4-ep-qTd">
-                            <rect key="frame" x="0.0" y="0.0" width="405" height="339"/>
+                            <rect key="frame" x="0.0" y="0.0" width="486" height="339"/>
                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                             <clipView key="contentView" id="W7T-9o-eW8">
-                                <rect key="frame" x="1" y="1" width="403" height="337"/>
-                                <autoresizingMask key="autoresizingMask"/>
+                                <rect key="frame" x="1" y="1" width="484" height="337"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 <subviews>
                                     <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnAutoresizingStyle="lastColumnOnly" multipleSelection="NO" autosaveName="autosaveLiens" rowHeight="24" headerView="0x6-1d-dlu" id="OZH-wE-EDx">
-                                        <rect key="frame" x="0.0" y="0.0" width="457" height="309"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="484" height="309"/>
                                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                         <size key="intercellSpacing" width="17" height="0.0"/>
                                         <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
@@ -1345,7 +1345,7 @@ DQ
                                                 </textFieldCell>
                                                 <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             </tableColumn>
-                                            <tableColumn identifier="TCIredirection" width="40" minWidth="40" maxWidth="2000" id="e0z-dL-42T">
+                                            <tableColumn identifier="TCIredirection" width="67" minWidth="40" maxWidth="2000" id="e0z-dL-42T">
                                                 <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" title="Redirection">
                                                     <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
                                                     <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
@@ -1365,8 +1365,8 @@ DQ
                                     </tableView>
                                 </subviews>
                             </clipView>
-                            <scroller key="horizontalScroller" wantsLayer="YES" verticalHuggingPriority="750" horizontal="YES" id="A92-kD-kjE">
-                                <rect key="frame" x="1" y="322" width="403" height="16"/>
+                            <scroller key="horizontalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="YES" id="A92-kD-kjE">
+                                <rect key="frame" x="1" y="322" width="454" height="16"/>
                                 <autoresizingMask key="autoresizingMask"/>
                             </scroller>
                             <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="NO" id="LDf-Ve-jFj">
@@ -1374,19 +1374,19 @@ DQ
                                 <autoresizingMask key="autoresizingMask"/>
                             </scroller>
                             <tableHeaderView key="headerView" wantsLayer="YES" id="0x6-1d-dlu">
-                                <rect key="frame" x="0.0" y="0.0" width="457" height="28"/>
+                                <rect key="frame" x="0.0" y="0.0" width="484" height="28"/>
                                 <autoresizingMask key="autoresizingMask"/>
                             </tableHeaderView>
                         </scrollView>
                         <scrollView fixedFrame="YES" autohidesScrollers="YES" horizontalLineScroll="24" horizontalPageScroll="10" verticalLineScroll="24" verticalPageScroll="10" usesPredominantAxisScrolling="NO" id="fMV-2z-Cby">
-                            <rect key="frame" x="415" y="0.0" width="406" height="339"/>
+                            <rect key="frame" x="496" y="0.0" width="488" height="339"/>
                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                             <clipView key="contentView" id="gai-NP-lcd">
-                                <rect key="frame" x="1" y="1" width="404" height="337"/>
-                                <autoresizingMask key="autoresizingMask"/>
+                                <rect key="frame" x="1" y="1" width="486" height="337"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 <subviews>
                                     <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnAutoresizingStyle="lastColumnOnly" multipleSelection="NO" autosaveName="autosaveBacking" rowHeight="24" headerView="fGm-hB-NGK" id="fWS-uY-r4C">
-                                        <rect key="frame" x="0.0" y="0.0" width="410" height="309"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="486" height="309"/>
                                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                         <size key="intercellSpacing" width="17" height="0.0"/>
                                         <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
@@ -1450,7 +1450,7 @@ DQ
                                                 </textFieldCell>
                                                 <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             </tableColumn>
-                                            <tableColumn identifier="TCIstatus" width="10" minWidth="10" maxWidth="120" id="qKO-vz-wOX">
+                                            <tableColumn identifier="TCIstatus" width="86" minWidth="10" maxWidth="120" id="qKO-vz-wOX">
                                                 <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" title="Status">
                                                     <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
                                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -1470,8 +1470,8 @@ DQ
                                     </tableView>
                                 </subviews>
                             </clipView>
-                            <scroller key="horizontalScroller" wantsLayer="YES" verticalHuggingPriority="750" horizontal="YES" id="OUy-Fs-vrc">
-                                <rect key="frame" x="1" y="322" width="404" height="16"/>
+                            <scroller key="horizontalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="YES" id="OUy-Fs-vrc">
+                                <rect key="frame" x="1" y="322" width="486" height="16"/>
                                 <autoresizingMask key="autoresizingMask"/>
                             </scroller>
                             <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="NO" id="b3u-0O-tay">
@@ -1479,7 +1479,7 @@ DQ
                                 <autoresizingMask key="autoresizingMask"/>
                             </scroller>
                             <tableHeaderView key="headerView" wantsLayer="YES" id="fGm-hB-NGK">
-                                <rect key="frame" x="0.0" y="0.0" width="410" height="28"/>
+                                <rect key="frame" x="0.0" y="0.0" width="486" height="28"/>
                                 <autoresizingMask key="autoresizingMask"/>
                             </tableHeaderView>
                         </scrollView>
@@ -1490,7 +1490,7 @@ DQ
                     </holdingPriorities>
                 </splitView>
             </subviews>
-            <point key="canvasLocation" x="378" y="452"/>
+            <point key="canvasLocation" x="459" y="451.5"/>
         </customView>
         <customObject id="Fwa-XY-rkf" customClass="BackingDataSource">
             <connections>
@@ -1737,8 +1737,8 @@ DQ
                 <rect key="frame" x="0.0" y="0.0" width="278" height="326"/>
                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                 <subviews>
-                    <outlineView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnAutoresizingStyle="none" multipleSelection="NO" autosaveName="MainProjectListing" rowHeight="24" rowSizeStyle="systemDefault" headerView="6k5-fY-YxM" indentationPerLevel="13" autosaveExpandedItems="YES" outlineTableColumn="eEH-ST-yrq" id="508-O8-Dav" customClass="ProjectsOutlineView">
-                        <rect key="frame" x="0.0" y="0.0" width="278" height="298"/>
+                    <outlineView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnAutoresizingStyle="none" multipleSelection="NO" autosaveName="MainProjectListing" rowHeight="24" rowSizeStyle="systemDefault" indentationPerLevel="13" autosaveExpandedItems="YES" outlineTableColumn="eEH-ST-yrq" id="508-O8-Dav" customClass="ProjectsOutlineView">
+                        <rect key="frame" x="0.0" y="0.0" width="278" height="326"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <size key="intercellSpacing" width="17" height="0.0"/>
                         <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
@@ -1793,10 +1793,6 @@ DQ
                 <rect key="frame" x="224" y="17" width="15" height="102"/>
                 <autoresizingMask key="autoresizingMask"/>
             </scroller>
-            <tableHeaderView key="headerView" wantsLayer="YES" id="6k5-fY-YxM">
-                <rect key="frame" x="0.0" y="0.0" width="278" height="28"/>
-                <autoresizingMask key="autoresizingMask"/>
-            </tableHeaderView>
             <point key="canvasLocation" x="-168" y="-8"/>
         </scrollView>
         <customObject id="VAl-aq-X5T" customClass="MainToolbarDelegate"/>
