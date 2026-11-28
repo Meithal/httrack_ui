@@ -96,7 +96,7 @@ Taches
 - [ ] ...... ouvrir la video dans un programme externe (quicktime, vlc...)
 - [x] ... Vebview pour page
 - [x] ...... Pouvoir naviguer en avant et en arriere dans le webview
-- [ ] ... TextField pour du texte
+- [x] ... TextField pour du texte
 - [ ] ...... Si JSON, CSV ou XML détecté, proposer coloration syntaxique
 - [ ] ... Pour une archive en proposer une vue interne
 - [ ] ...... Pouvoir extraire le contenu de l'archive

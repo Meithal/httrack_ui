@@ -422,18 +422,46 @@ static NSToolbarItem* g_sep;
         [wv setAutoresizingMask:self.autoresizingMask];
         
         [self addSubview:wv];
+    } else {
+        NSImage* im = [[NSImage alloc] initByReferencingFile:chemin];
+        if([im isValid]) {
+            NSImageView* iv = [NSImageView imageViewWithImage:im];
+            [iv setFrame:NSMakeRect(self.frame.origin.x, self.frame.origin.y, self.frame.size.width, self.frame.size.height)];
+            [im autorelease];
+            [iv setAutoresizingMask:self.autoresizingMask];
+            
+            [self addSubview:iv];
+        }
+        else {
+            NSTextView* tv = [[NSTextView alloc] initWithFrame:self.bounds];
+            NSScrollView* sv;
+            if(@available(macOS 11.0, *)) {
+                sv = [[NSScrollView alloc] initWithFrame:self.safeAreaRect];
+            } else {
+                sv = [[NSScrollView alloc] initWithFrame:self.bounds];
+            }
+            [tv setAutoresizingMask:self.autoresizingMask];
+            [sv setAutoresizingMask:self.autoresizingMask];
+            
+            [sv setHasVerticalScroller:YES];
+            [sv setHasHorizontalScroller:YES];
+             
+//            [tv setFrame:NSMakeRect(self.frame.origin.x, self.frame.origin.y, self.frame.size.width, self.frame.size.height)];
+            
+            NSString* contents = [NSString stringWithContentsOfFile:chemin encoding:NSISOLatin1StringEncoding error:nil];
+            [tv setString:contents];
+            //[sv setAutoresizingMask:NSViewWidthSizable|NSViewHeightSizable];
+
+            [sv setDocumentView:tv];
+
+            [tv autorelease];
+            [sv autorelease];
+            
+            [self addSubview:sv];
+        }
     }
     
-    NSImage* im = [[NSImage alloc] initByReferencingFile:chemin];
-    if([im isValid]) {
-        NSImageView* iv = [NSImageView imageViewWithImage:im];
-        [iv setFrame:NSMakeRect(self.frame.origin.x, self.frame.origin.y, self.frame.size.width, self.frame.size.height)];
-        [im autorelease];
-        [iv setAutoresizingMask:self.autoresizingMask];
-        
-        [self addSubview:iv];
-    }
-    
+
 }
 - (void)webView:(WKWebView *)webView decidePolicyForNavigationAction:(WKNavigationAction *)navigationAction decisionHandler:(void (^)(WKNavigationActionPolicy))decisionHandler {
     decisionHandler(WKNavigationActionPolicyAllow);
