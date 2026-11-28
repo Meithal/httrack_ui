@@ -408,8 +408,13 @@ static NSToolbarItem* g_sep;
             wv = [[WKWebView alloc] initWithFrame:self.bounds];
         }
         
+        [wv setNavigationDelegate:self];
         [wv setUIDelegate:self];
         [wv setAllowsBackForwardNavigationGestures:YES];
+        [wv setAllowsMagnification:YES];
+        [wv setAllowsLinkPreview:YES];
+        
+        
         [wv loadRequest:[NSURLRequest requestWithURL:[NSURL fileURLWithPath:chemin]]];
         
         [wvc autorelease];
@@ -428,6 +433,28 @@ static NSToolbarItem* g_sep;
         
         [self addSubview:iv];
     }
+    
+}
+- (void)webView:(WKWebView *)webView decidePolicyForNavigationAction:(WKNavigationAction *)navigationAction decisionHandler:(void (^)(WKNavigationActionPolicy))decisionHandler {
+    decisionHandler(WKNavigationActionPolicyAllow);
+}
+- (void)webView:(WKWebView *)webView decidePolicyForNavigationResponse:(WKNavigationResponse *)navigationResponse decisionHandler:(void (^)(WKNavigationResponsePolicy))decisionHandler {
+    decisionHandler(WKNavigationResponsePolicyAllow);
+}
+- (void)webView:(WKWebView *)webView didFailProvisionalNavigation:(null_unspecified WKNavigation *)navigation withError:(NSError *)error {
+    if([error code] == NSURLErrorFileIsDirectory) {
+        /// Par defaut le webview n'arricve pas a gerer les url qui pointent sur des dossiers: on force redirection a /index.html
+        if([[error userInfo] objectForKey:@"NSErrorFailingURLStringKey"]) {
+            assert([[error userInfo] objectForKey:@"NSErrorFailingURLStringKey"]);
+            NSString* red =[(NSString*)[[error userInfo] objectForKey:@"NSErrorFailingURLStringKey"]stringByAppendingString:@"/index.html" ];
+            NSURL* url = [[[NSURL alloc] initWithString:red] autorelease];
+            
+            [webView loadRequest:[NSURLRequest requestWithURL: url]];
+        }
+    }
+}
+
+-(void)webView:(WKWebView *)webView didFailNavigation:(null_unspecified WKNavigation *)navigation withError:(NSError *)error {
     
 }
 @end

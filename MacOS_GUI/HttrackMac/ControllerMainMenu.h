@@ -109,7 +109,7 @@ enum {
 -(ControllerMainMenu*)mainController;
 @end
 
-@interface MonContenuPreview: NSView<WKUIDelegate> {
+@interface MonContenuPreview: NSView<WKUIDelegate, WKNavigationDelegate> {
     NSColor* _fond;
 }
 -(void)mainChangePreview:(NSString*)chemin;
