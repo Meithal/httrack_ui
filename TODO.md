@@ -49,13 +49,16 @@ Taches
 - [x] Avoir une version la plus retrocompatible possible (10.6)
 - [x] Avoir une invite d'url qui lance la copie d'un site
 - [x] Message d'erreur quand url non trouvée, url vide, etc.
+- [ ] ... Remettre le focus sur la barre d'URL quand ca arrive.
 - [x] Changer le sous titre de la fenetre une fois la copie lancée
+- [ ] ... Afficher l'avancement en pourcentage à coté
 - [x] Empecher que l'UI freeze quand on lance une copie
 - [x] ... Griser le bouton pendant que le telechargement est en cours
 - [x] ... Mettre un bouton de pause lors du telechargement
 - [x] ... Avoir un feedback qu'une copie est en cours
 - [x] ... Quand la fenetre associée est fermée, arrêter le thread de copie (?)
 - [ ] ...... Avoir un systeme de background worker qui continue la copie meme quand le programme est arrêté et qui s'y reconnecte quand le programme est redémarré ? https://developer.apple.com/documentation/foundation/nsconnection + https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DistrObjects/Concepts/connections.html - https://developer.apple.com/documentation/backgroundassets/badownloaderextension-qwaw pour macos 10.13 > Voir aussi les status bar https://developer.apple.com/documentation/appkit/nsstatusbar + https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/StatusBar/StatusBar.html
+- [ ] ......... Pour les version modernes, utiliser Target template "Background Download"
 - [x] Afficher hts_stat_struct update
 - [ ] ... Afficher les warnings, les infos et les erreurs
 - [x] Autocompletion avec sites deja existants <https://developer.apple.com/library/archive/samplecode/SearchField/Introduction/Intro.html#//apple_ref/doc/uid/DTS10004112-Intro-DontLinkElementID_2>
@@ -80,11 +83,14 @@ Taches
 - [x] Sauvegarder le listing dans le dossier user plutot que l'endroit de l'executable.
 - [x] Avoir un listing de sites copiés
 - [x] ... Afficher l'avancement de chaque recopie
-- [~] ...... Afficher la progression sur le dossier en fonction de ss enfants
+- [x] ...... Afficher la progression sur le dossier en fonction de ss enfants
+- [ ] ......... Prendre en compte la taille reelle des enfants 
 - [x] ... Faire en sorte que ce listing se mette a jour en temps reel
 - [x] ... Le listing doit se faire sur un thread different
 - [~] Avoir une icone a coté de chaque nom de site (favicon)
 - [ ] ... Mettre une option pour desactiver cette option
+- [ ] ... Pour le cas où on a plusieurs sites, n'afficher que l'icone maitresse
+- [x] ...... Modifier httrack pour qu'il s'en charge de la meme façon qu'il le fait avec robots.txt
 - [ ] Avoir un apercu de chaque item
 - [x] ... image pour image
 - [x] ...... ouvrir l'image dans la zone d'apercu
@@ -96,8 +102,11 @@ Taches
 - [ ] ...... ouvrir la video dans un programme externe (quicktime, vlc...)
 - [x] ... Vebview pour page
 - [x] ...... Pouvoir naviguer en avant et en arriere dans le webview
+- [ ] ...... Afficher la cible des liens dans la barre de status
+- [ ] ...... Ne pas télécharger les ressources non locales en option, ou une popup qui le demande si ressources externes sont detectees
 - [x] ... TextField pour du texte
 - [ ] ...... Si JSON, CSV ou XML détecté, proposer coloration syntaxique
+- [ ] ...... Pouvoir zoomer le texte
 - [ ] ... Pour une archive en proposer une vue interne
 - [ ] ...... Pouvoir extraire le contenu de l'archive
 - [ ] ...... Pouvoir y mettre des choses
@@ -111,7 +120,7 @@ Taches
 - [ ] Proposer une alternative plus moderne (storyboard? swift?_) <https://stackoverflow.com/questions/27807951/how-to-embed-a-custom-view-xib-in-a-storyboard-scene>
 - [ ] Version téléphone. UIKit ? Catalyst ? SwiftUI pour version universelle ? Optionnel
 - [ ] App Clip ? Widget ?
-- [ ] Pousser la retrompatibilité derrière big sur ? <https://github.com/devernay/xcodelegacy>
+- [ ] Pousser la retrompatibilité derrière big sur ? <https://github.com/devernay/xcodelegacy> <cocotron.org>
 - [ ] ... Ajout dlcompat pour les versions anterieures a 2003 https://github.com/cooljeanius/dlcompat-20030629
 - [ ] Permettre de verifier si les liens externes ne sont pas en fait des liens internes mais devenus morts suite a un changement de domaine. Ajouter une verification de type garde-fou pour les URL externes tres generiques.
 - [x] Ajouer un drop down d'urls deja entrées dans le passé

@@ -217,10 +217,9 @@ static int my_linkdetected(t_hts_callbackarg * carg, httrackp * opt, char *link)
 
 /** A la fin du telechargement d'un  lien, certains telechargements finissent avant d'arriver dans la loop, ce qui affiche des téléchargements incomplets. */
 static int my_xfrstatus(t_hts_callbackarg * carg, httrackp * opt, lien_back* back) {
-    
-    BOOL changed = NO;
-    if(back->r.soc == INVALID_SOCKET)
-        goto end;
+    // TODO: SI 404, ou 500, etc, le signaler dans l'UI
+//    if(back->r.soc == INVALID_SOCKET)
+//        goto end;
     if(back->r.totalsize <= 0)
         goto end;
     
@@ -241,16 +240,19 @@ static int my_xfrstatus(t_hts_callbackarg * carg, httrackp * opt, lien_back* bac
     time_t t = mktime(tm_s);
     NSDate* nsd = [[NSDate alloc] initWithTimeIntervalSince1970:t];
     
-    MyDowloadableFile* f = [ModelsApp addPathComponents:components toArborescence:[s_logic websites] atCompletePath:[NSString stringWithUTF8String:back->url_sav] createdAt:[nsd autorelease]];
-    
-    changed = [f updateAdvancement:ratio];
-    if(changed)
-        [[s_logic delegate] coreLogicPageAdded:s_logic]; // sert juste a refresh le outlineView
-    
-    [s_logic.myBacking updateOneBacking:back];
-    [s_logic.myLiens updateLiens:*opt->liens total:opt->lien_tot];
-    [[s_logic delegate] coreLogicUpdateLinks:s_logic links:back total:-1];
+    [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+        BOOL changed = NO;
 
+        MyDowloadableFile* f = [ModelsApp addPathComponents:components2 toArborescence:[s_logic websites] atCompletePath:[NSString stringWithUTF8String:back->url_sav] createdAt:[nsd autorelease]];
+        
+        changed = [f updateAdvancement:ratio];
+        if(changed)
+            [[s_logic delegate] coreLogicPageAdded:s_logic]; // sert juste a refresh le outlineView
+        
+        [s_logic.myBacking updateOneBacking:back];
+        [s_logic.myLiens updateLiens:*opt->liens total:opt->lien_tot];
+        [[s_logic delegate] coreLogicUpdateLinks:s_logic links:back total:-1];
+    }];
 end:
     if(CALLBACKARG_PREV_FUN(carg, xfrstatus))
         return CALLBACKARG_PREV_FUN(carg, xfrstatus)(CALLBACKARG_PREV_CARG(carg), opt, back);
@@ -356,6 +358,7 @@ void buildDirTreeFromHttrack(MyDirectoryElements * dir, NSURL * adress) {
     _httrack_opt->makestat = 1;
     _httrack_opt->maketrack = 1;
     _httrack_opt->maxsoc = 2;
+    _httrack_opt->timeout = 15;
     // fonctionner
     _httrack_opt->delete_old = 0;  // dans une arbo flat, supprimer anciens fichiers correspond
     _httrack_opt->log = stdout;
@@ -365,6 +368,7 @@ void buildDirTreeFromHttrack(MyDirectoryElements * dir, NSURL * adress) {
     /// profondeur liens externes
     _httrack_opt->extdepth = 1;
     _httrack_opt->nearlink = 1;
+    _httrack_opt->maxrate = -1; // inutile de monopoliser un socket plus longtemps que necessaire
 #if HTTRACK_WANT_VERBOSE
     _httrack_opt->debug = LOG_TRACE;
     _httrack_opt->verbosedisplay = 1;
