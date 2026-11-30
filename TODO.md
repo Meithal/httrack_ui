@@ -217,6 +217,11 @@ images séparées ? Version webview allégée (focus lecture).
 Quant a Httrack
 ---
 - [ ] Eliminer strcpybuff() et tout le systeme autour, utiliser ssprintf partout.
+- [x] Telecharger automatiquement favicon en meme temps que robots.txt.
+- [x] Conserver anciennes versions de pages telechargées.
+- [ ] ... Conserver ces anciennes versions dans le cache zip en plus du systeme de fichiers.
+- [ ] ... Ne conserver d'archive que si le fichier a changé.
+- [ ] ...... En option archiver tout comme maintenant.
 
 Doc utilisées
 ---
