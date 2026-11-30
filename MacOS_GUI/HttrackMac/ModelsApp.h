@@ -36,6 +36,7 @@ NS_ASSUME_NONNULL_BEGIN
     const TYPED_CONTAINER(NSMutableArray,MyDirectoryElements *) * _directories;
     const TYPED_CONTAINER(NSMutableArray,MyDowloadableFile *) * _files;
     int _depth;
+    NSString* _alternative_icon_path;
 }
 #if defined(HAS_UNAVAILABLE_ATTRIBUTE)
 +(instancetype)alloc UNAVAILABLE_ATTRIBUTE;
@@ -50,6 +51,8 @@ NS_ASSUME_NONNULL_BEGIN
 - (NSString *) debugDescription;
 - (int) numberOfChildren;
 - (float) completionAdvancement;
+- (NSString*) alternativeIconPath;
+- (void) setAlternativeIconPath:(NSString*)path;
 @end
 
 @interface MyLinkBidge: NSObject {

@@ -145,7 +145,8 @@ static int __cdecl my_loop(t_hts_callbackarg * carg, httrackp * opt, lien_back *
 }
 
 static void __cdecl my_filesave(t_hts_callbackarg * carg, httrackp * opt, const char *file) {
-    // Appellé après avoir sauvegardé un fichier
+    // Appellé après avoir sauvegardé un fichier, tend a sauvegarder des fichiers temporaires avec un avancement inexact
+    return;
     
     if(0)
     printf("TOTO my_filesave %s\n", file);
@@ -226,7 +227,9 @@ static int my_xfrstatus(t_hts_callbackarg * carg, httrackp * opt, lien_back* bac
     if(strlen(back->url_sav) < opt->path_log.length_)
         goto end; /// on ne met pas a jour les fichiers qui ne seront pas sauvegardés sur le disque
     
-    if([[[NSString stringWithUTF8String:back->url_sav] pathExtension] isEqualToString:@"delayed"])
+    NSString* local_file =[NSString stringWithUTF8String:back->url_sav];
+    
+    if([[local_file pathExtension] isEqualToString:@"delayed"])
         goto end;
 
     float ratio = (float)back->r.size / back->r.totalsize; /// division par 0 verifiee plus haut
@@ -244,7 +247,7 @@ static int my_xfrstatus(t_hts_callbackarg * carg, httrackp * opt, lien_back* bac
         BOOL changed = NO;
 
         MyDowloadableFile* f = [ModelsApp addPathComponents:components2 toArborescence:[s_logic websites] atCompletePath:[NSString stringWithUTF8String:back->url_sav] createdAt:[nsd autorelease]];
-        
+                
         changed = [f updateAdvancement:ratio];
         if(changed)
             [[s_logic delegate] coreLogicPageAdded:s_logic]; // sert juste a refresh le outlineView

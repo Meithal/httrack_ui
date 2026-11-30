@@ -318,7 +318,6 @@ static NSToolbarItem* g_sep;
     [formatter release];
 }
 -(void)coreLogicDownloadWillStart:(NSObject<CoreLogicDelegate> *)sender {
-    
     [_downloadButton setEnabled:NO];
     [_playpausestopControl setSelectedSegment:HTR_CONTROL_PLAY];
     [_playpausestopControl setEnabled:YES forSegment:HTR_CONTROL_PAUSE];
@@ -566,7 +565,13 @@ static NSToolbarItem* g_sep;
         else if(([tableColumn.identifier isEqualToString:@"Avancement"]))
             return [NSNumber numberWithFloat:item.avancement];
         else if([tableColumn.identifier isEqualToString:@"Icone"]) {
-            NSImage * im = [NSImage imageNamed:NSImageNameFolder];
+            NSImage * im;
+            if(item.alternativeIconPath) {
+                im = [[NSImage alloc] initByReferencingFile:item.alternativeIconPath];
+                [im autorelease];
+            } else {
+                im = [NSImage imageNamed:NSImageNameFolder];
+            }
             
             return im;
         }
@@ -579,7 +584,6 @@ static NSToolbarItem* g_sep;
             return  [NSNumber numberWithFloat:item_cast.avancement];
         else if([tableColumn.identifier isEqualToString:@"Icone"]) {
             NSImage * im = [[NSImage alloc] initByReferencingFile:item_cast.hd_path];
-            NSLevelIndicatorCell*c;
             [im autorelease];
             return im;
         }

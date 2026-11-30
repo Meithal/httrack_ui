@@ -65,10 +65,13 @@ NS_ASSUME_NONNULL_BEGIN
 @implementation MyDirectoryElements
 +(instancetype) createFromString:(NSString *) name atDepth:(int)depth {
     MyDirectoryElements * me =[[MyDirectoryElements alloc] init];
-    me->_name = [name copy];
-    me->_directories = [[NSMutableArray alloc] init];
-    me->_files = [[NSMutableArray alloc] init];
-    me->_depth = depth;
+    if(me) {
+        me->_name = [name copy];
+        me->_directories = [[NSMutableArray alloc] init];
+        me->_files = [[NSMutableArray alloc] init];
+        me->_depth = depth;
+        me->_alternative_icon_path = nil;
+    }
     return me;
 }
 -(void)dealloc {
@@ -103,6 +106,16 @@ NS_ASSUME_NONNULL_BEGIN
 -(const int)depth {
     return _depth;
 }
+- (NSString*) alternativeIconPath {
+    return _alternative_icon_path;
+}
+- (void) setAlternativeIconPath:(NSString*)path {
+    if(_alternative_icon_path != path) {
+        [_alternative_icon_path release];
+        _alternative_icon_path = [path copy];
+    }
+}
+
 /// Utilities
 - (int) numberOfChildren
 {
@@ -267,6 +280,7 @@ NS_ASSUME_NONNULL_BEGIN
 +(MyDowloadableFile*)addPathComponents:(TYPED_CONTAINER(NSArray,NSString*)*)comps toArborescence:(MyDirectoryElements *)arbo atCompletePath:(NSString*)complete_path createdAt:(NSDate*)date
 {
     MyDirectoryElements * orig = arbo;
+    NSString*file = [comps objectAtIndex:[comps count] - 1];
     int i;
     for(i = 0; i < [comps count] - 1; i++) {
         NSString*s = [comps objectAtIndex:i];
@@ -279,6 +293,10 @@ NS_ASSUME_NONNULL_BEGIN
         }
         /// directory not found, we must create it
         arbo = [ModelsApp addDirectory:s toArborescene:arbo];
+        if([file isEqualTo:@"favicon.ico"]) {
+            if([arbo alternativeIconPath] == nil)
+                [arbo setAlternativeIconPath:complete_path];
+        }
         directory_found:;
     }
     MyDowloadableFile* f;
@@ -289,7 +307,7 @@ NS_ASSUME_NONNULL_BEGIN
         }
     }
     /// file not found, we must create it
-    f = [ModelsApp addFile:[comps objectAtIndex:[comps count] - 1] toArborescence:arbo sittingAtCompletePath:complete_path createdAt:date];
+    f = [ModelsApp addFile:file toArborescence:arbo sittingAtCompletePath:complete_path createdAt:date];
     
     file_found:;
     

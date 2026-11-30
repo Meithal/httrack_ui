@@ -38,6 +38,7 @@ Bugs
 - [ ] Redémarrer le télechargement laisse un fichier dans le backing : Certains fichiers peuvent apparaitre deux fois dans l'outline, surement si ils existaient deja sur le disque dur et qu'ils ont été trouvés a nouveau par le parsing. Arrive pour un .zip qui se trouve transformé en dossier et qu'il n'esgt pas possible de facilement supprimmer. Chercher "Unable to save file"
 - [x] Dans notre WKWebView, si on clicque sur un lien qui mène à un dossier, tester <dossier>/index.html au lieu de simplement ne rien faire, permet de naviguer de l'index httrack vers les divers sites.
 - [ ] En clonant grabag.free.fr, le lien vers Forums ne provoque pas de navigation.
+- [ ] www.rires et chansons affiche favicon.ico et favicon.html, le listing ne met pas a jour les renommages
 
 Taches
 ---
@@ -91,6 +92,20 @@ Taches
 - [ ] ... Mettre une option pour desactiver cette option
 - [ ] ... Pour le cas où on a plusieurs sites, n'afficher que l'icone maitresse
 - [x] ...... Modifier httrack pour qu'il s'en charge de la meme façon qu'il le fait avec robots.txt
+- [ ] ... Prendre en compte les formats plus recents: 
+- [ ] ...... Legacy Internet Explorer (IE5–IE10) : <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+- [ ] ...... HTML 5 : <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+- [ ] ...... Apple touch icon : <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+- [ ] ...... Media query : <link rel="icon" href="/favicon-light.png" media="(prefers-color-scheme: light)">
+- [ ] ...... Webmanifest : <link rel="manifest" href="/manifest.webmanifest"> (parser JSON)
+- [ ] ...... Microsoft Windows (IE10/11 & Legacy Edge Tiles) : <meta name="msapplication-TileImage" content="/mstile-144x144.png">
+- [ ] ......... Parser browserconfig.xml
+- [ ] ...... Inline svg : <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23ff0000'/></svg>">
+- [ ] ...... Inline Emoji : <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+- [ ] ...... Base 64 : <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==">
+- [ ] ...... Blank / Suppress Browser /favicon.ico 404 Request : <link rel="icon" href="data:,">
+- [ ] ...... Javascript added ison : document.querySelector("link[rel~='icon']").href = '/icon.png'
+- [ ] ...... HTTP header icon pour les non HTML (PDF) : Link: </favicon.ico>; rel="icon"; type="image/x-icon"
 - [ ] Avoir un apercu de chaque item
 - [x] ... image pour image
 - [x] ...... ouvrir l'image dans la zone d'apercu
@@ -227,6 +242,20 @@ Quant a Httrack
 ---
 - [ ] Eliminer strcpybuff() et tout le systeme autour, utiliser ssprintf partout.
 - [x] Telecharger automatiquement favicon en meme temps que robots.txt.
+- [ ] ... Prendre en compte les formats plus recents: 
+- [ ] ...... Legacy Internet Explorer (IE5–IE10) : <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+- [ ] ...... HTML 5 : <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+- [ ] ...... Apple touch icon : <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+- [ ] ...... Media query : <link rel="icon" href="/favicon-light.png" media="(prefers-color-scheme: light)">
+- [ ] ...... Webmanifest : <link rel="manifest" href="/manifest.webmanifest"> (parser JSON)
+- [ ] ...... Microsoft Windows (IE10/11 & Legacy Edge Tiles) : <meta name="msapplication-TileImage" content="/mstile-144x144.png">
+- [ ] ......... Parser browserconfig.xml
+- [ ] ...... Inline svg : <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23ff0000'/></svg>">
+- [ ] ...... Inline Emoji : <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+- [ ] ...... Base 64 : <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==">
+- [ ] ...... Blank / Suppress Browser /favicon.ico 404 Request : <link rel="icon" href="data:,">
+- [ ] ...... Javascript added ison : document.querySelector("link[rel~='icon']").href = '/icon.png'
+- [ ] ...... HTTP header icon pour les non HTML (PDF) : Link: </favicon.ico>; rel="icon"; type="image/x-icon"
 - [x] Conserver anciennes versions de pages telechargées.
 - [ ] ... Conserver ces anciennes versions dans le cache zip en plus du systeme de fichiers.
 - [ ] ... Ne conserver d'archive que si le fichier a changé.
