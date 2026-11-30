@@ -2,11 +2,11 @@
 #import "retro_comp.h"
 
 #if defined(HAS_XCODE8) && !defined(ON_GCC)
-#import <os/log.h>
+# import <os/log.h>
 #endif
 
 #if !defined(ON_GCC)
-#import <AppKit/AppKit.h>
+# import <AppKit/AppKit.h>
 #else
 //#error ???
 #endif

@@ -15,6 +15,7 @@ NS_ASSUME_NONNULL_BEGIN
 -(float)avancement; /// a ratio between 0 and 1 on how much it is completed
 @end
 
+@class MyDirectoryElements;
 @interface MyDowloadableFile : NSObject <YTPavancement> {
     NSString * _name; // without path component
     NSDate * _dateCreated;
@@ -22,13 +23,16 @@ NS_ASSUME_NONNULL_BEGIN
     
     int _tailleComplete;
     float _downloadAdvancement; /** 0.0 - 1.0 */
+    
+    MyDirectoryElements* _parent;
 }
-+(instancetype) createFromString:(NSString *)name atPath:(NSString*)path createdAt:(NSDate*)date;
++(instancetype) fromString:(NSString *)name atPath:(NSString*)path createdAt:(NSDate*)date parent:(MyDirectoryElements*)parent;
 /// Getters
 -(NSString *) name; // without path component
 -(NSDate *) dateCreated;
 -(NSString *) hd_path; // complete absolute path
 - (BOOL)updateAdvancement:(float)ratio;
+-(MyDirectoryElements*)parent;
 @end
 
 @interface MyDirectoryElements : NSObject <YTPavancement> {
@@ -36,23 +40,25 @@ NS_ASSUME_NONNULL_BEGIN
     const TYPED_CONTAINER(NSMutableArray,MyDirectoryElements *) * _directories;
     const TYPED_CONTAINER(NSMutableArray,MyDowloadableFile *) * _files;
     int _depth;
+    MyDirectoryElements* _parent;
     NSString* _alternative_icon_path;
 }
 #if defined(HAS_UNAVAILABLE_ATTRIBUTE)
 +(instancetype)alloc UNAVAILABLE_ATTRIBUTE;
 #endif
-+(instancetype) createFromString:(NSString*)name atDepth:(int)depth;
++(instancetype) createFromString:(NSString*)name atDepth:(int)depth withParent:(nullable MyDirectoryElements*)parent;
 /// getters
 -(const NSString*) name;
 -(const TYPED_CONTAINER(NSMutableArray,MyDirectoryElements *) *) directories;
 -(const TYPED_CONTAINER(NSMutableArray,MyDowloadableFile *) *) files;
 -(int) depth;
 /// utils
-- (NSString *) debugDescription;
+//- (NSString *) debugDescription;
 - (int) numberOfChildren;
 - (float) completionAdvancement;
 - (NSString*) alternativeIconPath;
 - (void) setAlternativeIconPath:(NSString*)path;
+- (nullable MyDirectoryElements*)root;
 @end
 
 @interface MyLinkBidge: NSObject {
@@ -96,8 +102,8 @@ NS_ASSUME_NONNULL_BEGIN
 @end
 
 @interface ModelsApp : NSObject
-+(MyDirectoryElements *)addDirectory:(NSString *)dirname toArborescene:(MyDirectoryElements *)arbo;
-+(MyDowloadableFile *)addFile:(NSString*) file toArborescence:(MyDirectoryElements *)arbo sittingAtCompletePath:(NSString*) path createdAt:(NSDate*)date;
+//+(MyDirectoryElements *)addDirectory:(NSString *)dirname toArborescene:(MyDirectoryElements *)arbo;
+//+(MyDowloadableFile *)addFile:(NSString*) file toArborescence:(MyDirectoryElements *)arbo sittingAtCompletePath:(NSString*) path createdAt:(NSDate*)date;
 /// ajoute une hierarchie de dossiers+fichier, en creant les dossiers intermediaires, cree le fichier ou le retourne
 +(MyDowloadableFile *)addPathComponents:(TYPED_CONTAINER(NSArray,NSString*)*)comps toArborescence:(MyDirectoryElements *)arbo atCompletePath:(NSString*)complete_path createdAt:(NSDate*)date;;
 @end

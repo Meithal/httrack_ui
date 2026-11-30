@@ -47,6 +47,7 @@ Taches
 - [x] ... avec des tests
 - [x] ... qui fonctionnent y compris en mode UI
 - [x] Avoir une target dependant de httrack ouvrant une fenetre simple
+- [x] ... résoudre le bug de double declaration d'enum HTTP_STATUS_OK
 - [x] Avoir une version la plus retrocompatible possible (10.6)
 - [x] Avoir une invite d'url qui lance la copie d'un site
 - [x] Message d'erreur quand url non trouvée, url vide, etc.
@@ -80,7 +81,6 @@ Taches
 - [x] ... Pouvoir changer l'orientation du splitview
 - [ ] Tester Crackman.TTF si Crackman.ttf n'est pas trouvé
 - [x] Avoir un bouton pour cacher sidebar <https://developer.apple.com/videos/play/wwdc2020/10104/?time=835> <https://stackoverflow.com/questions/54870957/nssplitviewcontroller-nssplitviewitem-support-in-xibs> On Utilisera un NSDrawer pour < big sur, et un NSSplitViewController pour apres
-- [x] ... résoudre le bug de double declaration d'enum HTTP_STATUS_OK
 - [x] Sauvegarder le listing dans le dossier user plutot que l'endroit de l'executable.
 - [x] Avoir un listing de sites copiés
 - [x] ... Afficher l'avancement de chaque recopie
@@ -88,10 +88,12 @@ Taches
 - [ ] ......... Prendre en compte la taille reelle des enfants 
 - [x] ... Faire en sorte que ce listing se mette a jour en temps reel
 - [x] ... Le listing doit se faire sur un thread different
-- [~] Avoir une icone a coté de chaque nom de site (favicon)
+- [x] Avoir une icone a coté de chaque nom de site (favicon)
 - [ ] ... Mettre une option pour desactiver cette option
-- [ ] ... Pour le cas où on a plusieurs sites, n'afficher que l'icone maitresse
+- [x] ... Pour le cas où on a plusieurs sites, n'afficher que l'icone maitresse
 - [x] ...... Modifier httrack pour qu'il s'en charge de la meme façon qu'il le fait avec robots.txt
+- [x] ... L'afficher aussi sur un démarrage à froid.
+- [ ] ... L'afficher dans les stats ainsi que le nom du projet en cours de téléchargement.
 - [ ] ... Prendre en compte les formats plus recents: 
 - [ ] ...... Legacy Internet Explorer (IE5–IE10) : <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
 - [ ] ...... HTML 5 : <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
@@ -126,7 +128,7 @@ Taches
 - [ ] ...... Pouvoir extraire le contenu de l'archive
 - [ ] ...... Pouvoir y mettre des choses
 - [ ] Avoir un listing de liens externes référencés par les diverses pages
-- [ ] Commencer a télécharger le favicon du site pour y associer une icone
+- [x] Commencer a télécharger le favicon du site pour y associer une icone
 - [x] En proposer une vue arborescente comme dans un arbre FTP
 - [ ] Montrer le nombre d'octets telechargés par page comme dans le process monitor app, en vue tableau.
 - [ ] S'assurer que le site web puisse s'imprimmer correctement. L'option "imprimer" ou "exporter en PDF" doit donner une vue qui fasse sens ?
@@ -137,7 +139,6 @@ Taches
 - [ ] App Clip ? Widget ?
 - [ ] Pousser la retrompatibilité derrière big sur ? <https://github.com/devernay/xcodelegacy> <cocotron.org>
 - [ ] ... Ajout dlcompat pour les versions anterieures a 2003 https://github.com/cooljeanius/dlcompat-20030629
-- [ ] Permettre de verifier si les liens externes ne sont pas en fait des liens internes mais devenus morts suite a un changement de domaine. Ajouter une verification de type garde-fou pour les URL externes tres generiques.
 - [x] Ajouer un drop down d'urls deja entrées dans le passé
 - [x] ... Pouvoir éditer cette liste
 - [ ] ... Avoir une option incognito pour ne jamais enregistrer cette info
@@ -148,6 +149,7 @@ Taches
 - [ ] ... Si on detecte un encodage utf essayer un encodage non utf, et vice versa
 - [ ] ... Convertir une url de type file:// vers une url en ligne, sans doute etourderie
 - [ ] ... Signaler les modifications faites
+- [ ] ... Permettre de verifier si les liens externes ne sont pas en fait des liens internes mais devenus morts suite a un changement de domaine. Ajouter une verification de type garde-fou pour les URL externes tres generiques.
 - [ ] Afficher en temps reel les liens trouvés sur chaque page
 - [x] Permettre d'afficher la version locale du site d'un clic
 - [ ] Implementer le NSPasteboard protocol pour glisser deposer des sites vers le finder.
@@ -156,6 +158,7 @@ Taches
 - [x] Afficher une notification bureau quand le site a fini de se télécharger
 - [x] Pouvoir mettre en pause et arrêter un téléchargement
 - [ ] ... Meme pour les gros téléchargements déjà lancés
+- [ ] ...... Fermer la socket si le serveur supporte le téléchargement partiel et faire un téléchargement partiel le cas échéant.
 - [ ] Creer une fenetre separée pour lancer un nouveau telechargement ? Peut etre simpliste qui contient un simple textView et a l'aspect d'un crayon
 - [ ] Ajouter des settings
 - [x] ... Le dossier où on veut faire le mirroir
@@ -198,6 +201,16 @@ Taches
 - [ ] NSSharing service qui compresse le site web et l'envoye par mail & autre.
 - [ ] Utiliser le pasteboard pour automatiquement commencer une copie, aussi un service et pouvoir drag@drop
 - [x] Ouvrir le dossier du site directement en cliquant dessus
+- [ ] Afficher une vue maitresse au lieu de ca
+- [ ] ... La vue maitresse affiche 
+- [ ] ...... le nom du site majeur
+- [ ] ...... son favicon
+- [ ] ...... Son pourcentage d'avancement
+- [ ] ...... la date de sa derniere mise à jour
+- [ ] ...... Son ping
+- [ ] ...... Une vue plus agreable de l'avancement des liens et telechargements que les listings du panel bas 
+- [ ] ... Un lien pour accéder au dossier dans finder
+- [ ] ... Une option de menu contextuel au lieu d'un simple clic pour aller dans le finder
 - [ ] Afficher une webview pour se connecter sur le site et recuperer les cookies pour scrapper avec un sessionid valide
 - [ ] Quand un dossier est supprimmé dans le finder, le répercuter dans la vue arborescente
 - [ ] Retelecharger un site pour en faire un historique dans le temps
@@ -260,6 +273,7 @@ Quant a Httrack
 - [ ] ... Conserver ces anciennes versions dans le cache zip en plus du systeme de fichiers.
 - [ ] ... Ne conserver d'archive que si le fichier a changé.
 - [ ] ...... En option archiver tout comme maintenant.
+- [ ] Implementer une limite de sockets par domaines plutot que globale pour permettre les telechargements paralelles
 
 Doc utilisées
 ---

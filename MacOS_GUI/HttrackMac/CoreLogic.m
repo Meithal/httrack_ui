@@ -280,12 +280,23 @@ void parseDirectoriesRecurse(MyDirectoryElements * dir, NSURL * adress)
         BOOL isDir = NO;
         if([[NSFileManager defaultManager] fileExistsAtPath:[[adress path] stringByAppendingPathComponent:file] isDirectory:&isDir])
         {
+            NSDate * created_at;
+            NSError* err;
+            [adress getResourceValue:&created_at forKey:NSURLCreationDateKey error:&err];
+
+            NSURL * default_url = [[NSUserDefaults standardUserDefaults] URLForKey:PREFERENCE_default_save_folder];
+
             if(isDir) {
-                parseDirectoriesRecurse([ModelsApp addDirectory:file toArborescene:dir], [adress URLByAppendingPathComponent:file]);
+                NSString* ap = [adress path];
+                TYPED_CONTAINER(NSArray,NSString*)* comps = [[NSURL URLWithString:[NSString stringWithFormat:@"%s/.", [[adress path] UTF8String]+[[default_url path] length]+1]] pathComponents]; // +1 car le / terminal du dossier n'est pas stocké par NSURL
+
+                parseDirectoriesRecurse([[ModelsApp addPathComponents:comps toArborescence:[dir root] atCompletePath:ap createdAt:created_at] parent], [adress URLByAppendingPathComponent:file]);
+//                parseDirectoriesRecurse([ModelsApp addDirectory:file toArborescene:dir], [adress URLByAppendingPathComponent:file]);
             } else {
-                NSError*error;
-                NSDate* createdAt = [[[NSFileManager defaultManager] attributesOfItemAtPath:[adress path] error:&error] valueForKey:NSFileCreationDate];
-                [ModelsApp addFile:file toArborescence:dir sittingAtCompletePath:[[adress path] stringByAppendingPathComponent:file] createdAt:createdAt];
+                NSString* ap = [[adress path] stringByAppendingFormat:@"/%@", file];
+                TYPED_CONTAINER(NSArray,NSString*)* comps = [[NSURL URLWithString:[NSString stringWithFormat:@"%s/%@", [[adress path] UTF8String]+[[default_url path] length]+1, file]] pathComponents]; // +1 car le / terminal du dossier n'est pas stocké par NSURL
+                [ModelsApp addPathComponents:comps toArborescence:[dir root] atCompletePath:ap createdAt:created_at];
+//                [ModelsApp addFile:file toArborescence:dir sittingAtCompletePath:[[adress path] stringByAppendingPathComponent:file] createdAt:createdAt];
             }
         }
     }
@@ -412,7 +423,7 @@ void buildDirTreeFromHttrack(MyDirectoryElements * dir, NSURL * adress) {
 -(MyDirectoryElements *) websites
 {
     if(_websites == nil) {
-        _websites = [MyDirectoryElements createFromString:@"racine" atDepth:0];
+        _websites = [MyDirectoryElements createFromString:@"racine" atDepth:0 withParent:nil];
         [self indexOfDownloadedSites:_websites];
     }
     
@@ -486,16 +497,16 @@ void buildDirTreeFromHttrack(MyDirectoryElements * dir, NSURL * adress) {
     NSUserDefaults* defaults = [NSUserDefaults standardUserDefaults];
     NSURL * url = [defaults URLForKey:PREFERENCE_default_save_folder];
     
-    NSDirectoryEnumerator * dirEn = [[NSFileManager defaultManager] enumeratorAtPath:[url path]];
+    NSFileManager* fm = [NSFileManager defaultManager];
+    NSDirectoryEnumerator * dirEn = [fm enumeratorAtPath:[url path]];
     
     NSString * file;
     while ((file = [dirEn nextObject])) {
         [dirEn skipDescendants];
         BOOL isDir = NO;
-        if([[NSFileManager defaultManager] fileExistsAtPath:[[url path] stringByAppendingPathComponent:file] isDirectory:&isDir] && isDir)
+        if([fm fileExistsAtPath:[[url path] stringByAppendingPathComponent:file] isDirectory:&isDir] && isDir)
         {
-            if([[NSFileManager defaultManager] fileExistsAtPath:[[[url path] stringByAppendingPathComponent:file] stringByAppendingPathComponent:@"index.html"]]) {
-                
+            if([fm fileExistsAtPath:[[[url path] stringByAppendingPathComponent:file] stringByAppendingPathComponent:@"index.html"]]) {
                 [arr addObject:file];
             }
         }
@@ -508,8 +519,17 @@ void buildDirTreeFromHttrack(MyDirectoryElements * dir, NSURL * adress) {
     NSUserDefaults* defaults = [NSUserDefaults standardUserDefaults];
     NSURL * url = [defaults URLForKey:PREFERENCE_default_save_folder];
     
-    for (NSString *dir in self.sitesOnHardDrive) {
-        parseDirectoriesRecurse([ModelsApp addDirectory:dir toArborescene:arbo], [url URLByAppendingPathComponent:dir]);
+    for (NSString* dir in self.sitesOnHardDrive) {
+//        NSString *dir = [arr objectAtIndex:0];
+//        NSDate* date = [arr objectAtIndex:1];
+        NSDate * created_at;
+        NSError* err;
+        [[url URLByAppendingPathComponent:dir] getResourceValue:&created_at forKey:NSURLCreationDateKey error:&err];
+        
+        NSString* ap = [[url path] stringByAppendingFormat:@"/%@/.", dir];
+        TYPED_CONTAINER(NSArray,NSString*)* comps = [[NSString stringWithFormat:@"%@/.", dir] pathComponents]; // +1 car le / terminal du dossier n'est pas stocké par NSURL
+        parseDirectoriesRecurse([[ModelsApp addPathComponents:comps toArborescence:arbo atCompletePath:ap createdAt:created_at] parent], [url URLByAppendingPathComponent:dir]);
+//        parseDirectoriesRecurse([ModelsApp addDirectory:dir toArborescene:arbo], [url URLByAppendingPathComponent:dir]);
     }
     return;
 }

@@ -17,13 +17,16 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @implementation MyDowloadableFile
-+ (instancetype)createFromString:(NSString *)name atPath:(NSString *)path createdAt:(NSDate*)date{
++ (instancetype)fromString:(NSString *)name atPath:(NSString *)path createdAt:(NSDate*)date parent:(nonnull MyDirectoryElements *)parent{
     MyDowloadableFile * me =[[MyDowloadableFile alloc] init];
-    me->_name = [name copy];
-    me->_hd_path = [path copy];
-    me->_dateCreated = [date retain];
-    
-    me->_downloadAdvancement = -1;
+    if(me) {
+        me->_name = [name copy];
+        me->_hd_path = [path copy];
+        me->_dateCreated = [date retain];
+        me->_parent = parent; /// no retain to avoid cycle
+        
+        me->_downloadAdvancement = -1;
+    }
     return [me autorelease];
 }
 -(void) dealloc {
@@ -60,10 +63,14 @@ NS_ASSUME_NONNULL_BEGIN
     _downloadAdvancement = ratio;
     return old != ratio;
 }
+- (nonnull MyDirectoryElements *)parent {
+    return _parent;
+}
+
 @end
 
 @implementation MyDirectoryElements
-+(instancetype) createFromString:(NSString *) name atDepth:(int)depth {
++(instancetype) createFromString:(NSString *) name atDepth:(int)depth withParent:(nullable MyDirectoryElements *)parent {
     MyDirectoryElements * me =[[MyDirectoryElements alloc] init];
     if(me) {
         me->_name = [name copy];
@@ -71,28 +78,30 @@ NS_ASSUME_NONNULL_BEGIN
         me->_files = [[NSMutableArray alloc] init];
         me->_depth = depth;
         me->_alternative_icon_path = nil;
+        me->_parent = parent; /// No retain to avoid cycles
     }
-    return me;
+    return [me autorelease];
 }
 -(void)dealloc {
-    [_name dealloc];
-    [_files dealloc];
-    [_directories dealloc];
+    [_name release];
+    [_files release];
+    [_directories release];
+    [_alternative_icon_path release];
     
     [super dealloc];
 }
 /// Helpers
-- (NSString *) debugDescription {
-    return [
-        NSString stringWithFormat:@"%@, %@ (%d elements)",
-        [super debugDescription],
-        [self name],
-        (int)([self.directories count] + [self.files count])
-    ];
-}
-- (NSString *) description {
-    return [self debugDescription];
-}
+//- (NSString *) debugDescription {
+//    return [
+//        NSString stringWithFormat:@"%@, %@ (%d elements)",
+//        [super debugDescription],
+//        [self name],
+//        (int)([self.directories count] + [self.files count])
+//    ];
+//}
+//- (NSString *) description {
+//    return [self debugDescription];
+//}
 /// Getters
 -(const NSString*) name {
     return _name;
@@ -115,7 +124,6 @@ NS_ASSUME_NONNULL_BEGIN
         _alternative_icon_path = [path copy];
     }
 }
-
 /// Utilities
 - (int) numberOfChildren
 {
@@ -147,6 +155,13 @@ NS_ASSUME_NONNULL_BEGIN
         return 1.0;
     return (float)completedFiles / total;
 }
+- (nullable MyDirectoryElements *)root {
+    MyDirectoryElements* root = self;
+    while(root->_parent)
+        root = root->_parent;
+    return root;
+}
+
 @end
 
 @implementation MyLinkBidge
@@ -266,17 +281,17 @@ NS_ASSUME_NONNULL_BEGIN
 @end
 
 @implementation ModelsApp
-+ (MyDowloadableFile*)addFile:(NSString *)file toArborescence:(MyDirectoryElements *)arbo sittingAtCompletePath:(NSString*)path createdAt:(NSDate*)date{
-    MyDowloadableFile*f =[MyDowloadableFile createFromString:file atPath:path createdAt:date];
-    [[arbo files] addObject:f];
-    
-    return f;
-}
-+ (MyDirectoryElements *)addDirectory:(NSString *)dirname toArborescene:(MyDirectoryElements *)arbo {
-    MyDirectoryElements *n =[MyDirectoryElements createFromString:dirname atDepth:[arbo depth] + 1];
-    [[arbo directories] addObject:n];
-    return n;
-}
+//+ (MyDowloadableFile*)addFile:(NSString *)file toArborescence:(MyDirectoryElements *)arbo sittingAtCompletePath:(NSString*)path createdAt:(NSDate*)date{
+//    MyDowloadableFile*f =[MyDowloadableFile createFromString:file atPath:path createdAt:date];
+//    [[arbo files] addObject:f];
+//    
+//    return f;
+//}
+//+ (MyDirectoryElements *)addDirectory:(NSString *)dirname toArborescene:(MyDirectoryElements *)arbo {
+//    MyDirectoryElements *n =[MyDirectoryElements createFromString:dirname atDepth:[arbo depth] + 1];
+//    [[arbo directories] addObject:n];
+//    return n;
+//}
 +(MyDowloadableFile*)addPathComponents:(TYPED_CONTAINER(NSArray,NSString*)*)comps toArborescence:(MyDirectoryElements *)arbo atCompletePath:(NSString*)complete_path createdAt:(NSDate*)date
 {
     MyDirectoryElements * orig = arbo;
@@ -292,23 +307,33 @@ NS_ASSUME_NONNULL_BEGIN
             }
         }
         /// directory not found, we must create it
-        arbo = [ModelsApp addDirectory:s toArborescene:arbo];
+        MyDirectoryElements *n =[MyDirectoryElements createFromString:s atDepth:[arbo depth] + 1 withParent:arbo];
+        [[arbo directories] addObject:n];
+        arbo = n;
+        
+        directory_found:;
+        /// Gestion du favicon
         if([file isEqualTo:@"favicon.ico"]) {
             if([arbo alternativeIconPath] == nil)
                 [arbo setAlternativeIconPath:complete_path];
         }
-        directory_found:;
     }
-    MyDowloadableFile* f;
+    
+    MyDowloadableFile* f = [MyDowloadableFile fromString:file atPath:complete_path createdAt:date parent:arbo];
+    /// Cas special où on veut juste creer un dossier, sans aucun fichier
+    if([file isEqualToString:@"."])
+        goto file_found;
+    
     for(i = 0; i < [[arbo files] count] ; i++) {
-        if([[[[arbo files] objectAtIndex:i] name] isEqualToString:[comps objectAtIndex:[comps count] - 1]]) {
+        if([[[[arbo files] objectAtIndex:i] name] isEqualToString:file]) {
             f = [[arbo files] objectAtIndex:i];
             goto file_found;
         }
     }
     /// file not found, we must create it
-    f = [ModelsApp addFile:file toArborescence:arbo sittingAtCompletePath:complete_path createdAt:date];
-    
+    [[arbo files] addObject:f];
+//    f = [ModelsApp addFile:file toArborescence:arbo sittingAtCompletePath:complete_path createdAt:date];
+
     file_found:;
     
     return f;
