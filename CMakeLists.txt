@@ -231,8 +231,8 @@ if(APPLE)
 
 	set_target_properties(UnitTests 
 		PROPERTIES 
-		XCODE_ATTRIBUTE_TEST_HOST ""
-		XCODE_ATTRIBUTE_TEST_TARGET_NAME Httpack
+#		XCODE_ATTRIBUTE_TEST_HOST ""
+#		XCODE_ATTRIBUTE_TEST_TARGET_NAME Httpack
 		XCODE_PRODUCT_TYPE com.apple.product-type.bundle.unit-test
 	)
 	
@@ -243,12 +243,12 @@ if(APPLE)
 	set_target_properties(
 		UITests 
 		 PROPERTIES 
-	      XCODE_ATTRIBUTE_TEST_HOST ""
-		#   XCODE_ATTRIBUTE_BUNDLE_LOADER ""
-		  XCODE_ATTRIBUTE_TEST_TARGET_NAME Httpack
+#	      XCODE_ATTRIBUTE_TEST_HOST ""
+#		  XCODE_ATTRIBUTE_BUNDLE_LOADER ""
+#		  XCODE_ATTRIBUTE_TEST_TARGET_NAME Httpack
 		  XCODE_PRODUCT_TYPE com.apple.product-type.bundle.ui-testing
 	)
- 
+
 	########## DRAG&DROP INSTALLER ############
     # generate a DragNDrop installer
     set(CPACK_BUNDLE_NAME ${CMAKE_PROJECT_NAME})
