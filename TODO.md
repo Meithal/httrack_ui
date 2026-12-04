@@ -53,11 +53,13 @@ Taches
 - [x] Message d'erreur quand url non trouvée, url vide, etc.
 - [ ] ... Remettre le focus sur la barre d'URL quand ca arrive.
 - [x] Changer le sous titre de la fenetre une fois la copie lancée
-- [ ] ... Afficher l'avancement en pourcentage à coté
+- [x] ... Afficher l'avancement en pourcentage à coté
+- [ ] ... Ne pas le faire quand le site est vide, ou quand un seul fichier est téléchargé
 - [x] Empecher que l'UI freeze quand on lance une copie
 - [x] ... Griser le bouton pendant que le telechargement est en cours
 - [x] ... Mettre un bouton de pause lors du telechargement
 - [x] ... Avoir un feedback qu'une copie est en cours
+- [x] ... Quitter l'application proprement avec des handlers de sortie
 - [x] ... Quand la fenetre associée est fermée, arrêter le thread de copie (?)
 - [x] ...... Avoir un systeme de background worker qui continue la copie meme quand le programme est arrêté et qui s'y reconnecte quand le programme est redémarré ? https://developer.apple.com/documentation/foundation/nsconnection + https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DistrObjects/Concepts/connections.html - https://developer.apple.com/documentation/backgroundassets/badownloaderextension-qwaw pour macos 10.13 > Voir aussi les status bar https://developer.apple.com/documentation/appkit/nsstatusbar + https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/StatusBar/StatusBar.html
 - [ ] ......... Creer une seconde application et l'inclure en tant que plugin (< macos 10.6)
@@ -66,8 +68,11 @@ Taches
 - [x] ............ Ne lancer le StatusItem que si un téléchargement est en cours.
 - [x] Afficher hts_stat_struct update
 - [ ] ... Afficher les warnings, les infos et les erreurs
+- [ ] ...... Pouvoir choisir le niveau d'erreur qu'on souhaite
+- [ ] ......... En amont.
+- [ ] ......... Pendant le mirror.
 - [x] Autocompletion avec sites deja existants <https://developer.apple.com/library/archive/samplecode/SearchField/Introduction/Intro.html#//apple_ref/doc/uid/DTS10004112-Intro-DontLinkElementID_2>
-- [x] ... Quitter l'application proprement avec des handlers de sortie
+- [ ] ... Elle se comporte bizarrement, prendre exemple du tagging dans le finder.
 - [ ] Avoir un feedback des pages copiées
 - [ ] ... Chercher le listing des pages dans httrack plutot que lister l'arborescence, dans hts-cache/old.zip a priori
 - [x] ... Afficher une barre d'avancement de telechargement
@@ -97,7 +102,8 @@ Taches
 - [x] ... Pour le cas où on a plusieurs sites, n'afficher que l'icone maitresse
 - [x] ...... Modifier httrack pour qu'il s'en charge de la meme façon qu'il le fait avec robots.txt
 - [x] ... L'afficher aussi sur un démarrage à froid.
-- [ ] ... L'afficher dans les stats ainsi que le nom du projet en cours de téléchargement.
+- [x] ... L'afficher dans les stats ainsi que le nom du projet en cours de téléchargement.
+- [ ] ...... Si pas de favicon afficher le texte collé au bord, deecaler seulement si il y'a favicon
 - [ ] ... Prendre en compte les formats plus recents: 
 - [ ] ...... Legacy Internet Explorer (IE5–IE10) : <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
 - [ ] ...... HTML 5 : <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
@@ -136,6 +142,7 @@ Taches
 - [x] En proposer une vue arborescente comme dans un arbre FTP
 - [ ] Montrer le nombre d'octets telechargés par page comme dans le process monitor app, en vue tableau.
 - [ ] S'assurer que le site web puisse s'imprimmer correctement. L'option "imprimer" ou "exporter en PDF" doit donner une vue qui fasse sens ?
+- [ ] Produire nous meme un PDF a partir de chaque page <https://developer.apple.com/documentation/webkit/wkwebview/createpdfwithconfiguration:completionhandler:?language=objc>
 - [ ] Faire une maquette avec une grosse barre d'url en haut
 - [ ] Poposer un backend via nc pour naviguer sur le site en local et aussi proposer un site de test pour tester lle la lib fonctionne bien. il y a egalement htsserver.
 - [ ] Proposer une alternative plus moderne (storyboard? swift?_) <https://stackoverflow.com/questions/27807951/how-to-embed-a-custom-view-xib-in-a-storyboard-scene>
@@ -207,6 +214,7 @@ Taches
 - [ ] NSSharing service qui compresse le site web et l'envoye par mail & autre.
 - [ ] Utiliser le pasteboard pour automatiquement commencer une copie, aussi un service et pouvoir drag@drop
 - [x] Ouvrir le dossier du site directement en cliquant dessus
+- [ ] Ca serait mieux de pouvoir faire ca via clic droit, un clic sur le dossier devrait ouvrir la vue maitresse.
 - [ ] Afficher une vue maitresse au lieu de ca
 - [ ] ... La vue maitresse affiche 
 - [ ] ...... le nom du site majeur

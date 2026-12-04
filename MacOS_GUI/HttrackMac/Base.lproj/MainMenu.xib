@@ -806,9 +806,11 @@ DQ
                 <outlet property="_detachButton" destination="DB2-nk-Lcb" id="9N1-SX-rxP"/>
                 <outlet property="_downloadButton" destination="5Ii-9n-Rqw" id="Zbp-pK-Btk"/>
                 <outlet property="_downloadStatsPanel" destination="xuy-BI-Mmf" id="wo8-ok-sp8"/>
+                <outlet property="_httrFavicon" destination="DW7-Oy-gSe" id="Da0-jA-H3B"/>
                 <outlet property="_httrLastConnectLabel" destination="gi9-fV-jFH" id="FWT-rQ-ioS"/>
                 <outlet property="_httrLastRequestLabel" destination="cwc-pv-FTk" id="NkX-S9-ncZ"/>
                 <outlet property="_httrRateLabel" destination="au1-2h-Xnn" id="4jg-4P-oQT"/>
+                <outlet property="_httrSiteName" destination="7KP-A6-aep" id="eJt-2a-Wil"/>
                 <outlet property="_httrSiteUrl" destination="9g4-Du-4T3" id="rvQ-sh-OPF"/>
                 <outlet property="_httrTimeStartLabel" destination="HIi-Db-mt6" id="keK-TR-M1M"/>
                 <outlet property="_httrTotalBackgroundAnticLabel" destination="SV1-Jf-5nY" id="9mZ-9o-DB4"/>
@@ -853,21 +855,21 @@ DQ
         <window title="Stats" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" frameAutosaveName="" animationBehavior="default" id="N1X-Rc-Vy8" customClass="NSPanel">
             <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES" utility="YES"/>
             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
-            <rect key="contentRect" x="97" y="139" width="386" height="537"/>
+            <rect key="contentRect" x="97" y="139" width="386" height="552"/>
             <rect key="screenRect" x="0.0" y="0.0" width="1800" height="1131"/>
             <view key="contentView" id="qVG-01-0Xx">
-                <rect key="frame" x="0.0" y="0.0" width="386" height="537"/>
+                <rect key="frame" x="0.0" y="0.0" width="386" height="552"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="DW7-Oy-gSe">
-                        <rect key="frame" x="0.0" y="489" width="48" height="48"/>
+                        <rect key="frame" x="20" y="491" width="41" height="41"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageAlignment="topLeft" imageScaling="proportionallyDown" id="QyD-fU-oxc"/>
                     </imageView>
                     <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" id="lv4-iZ-sxY">
-                        <rect key="frame" x="45" y="491" width="312" height="26"/>
+                        <rect key="frame" x="67" y="506" width="304" height="26"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
-                        <textFieldCell key="cell" lineBreakMode="clipping" title="Label" id="6Wk-uK-PjL">
+                        <textFieldCell key="cell" lineBreakMode="clipping" title="Download statistics" id="6Wk-uK-PjL">
                             <font key="font" textStyle="title1" name=".SFNS-Regular"/>
                             <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
                             <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
@@ -1255,12 +1257,21 @@ DQ
                             <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                         </textFieldCell>
                     </textField>
+                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="7KP-A6-aep">
+                        <rect key="frame" x="67" y="491" width="296" height="16"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMinY="YES"/>
+                        <textFieldCell key="cell" lineBreakMode="clipping" id="JLh-1M-8c2">
+                            <font key="font" textStyle="footnote" name=".SFNS-Regular"/>
+                            <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
+                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                        </textFieldCell>
+                    </textField>
                 </subviews>
             </view>
             <connections>
                 <outlet property="delegate" destination="gGH-d2-S7a" id="hx7-h0-hvY"/>
             </connections>
-            <point key="canvasLocation" x="-789" y="207.5"/>
+            <point key="canvasLocation" x="-789" y="194"/>
         </window>
         <customObject id="lcu-If-avr" customClass="MySearchInputField">
             <connections>

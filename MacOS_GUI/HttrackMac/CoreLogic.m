@@ -120,7 +120,7 @@ static int __cdecl my_loop(t_hts_callbackarg * carg, httrackp * opt, lien_back *
                 changed = [f updateAdvancement:ratio];
             }
             if(changed)
-                [[s_logic delegate] coreLogicPageAdded:s_logic]; // sert juste a refresh le outlineView
+                [[s_logic delegate] coreLogicPageAdded:s_logic lien:@""]; // sert juste a refresh le outlineView
             
             [s_logic.myBacking updateBacking:back total:back_max];
             [s_logic.myLiens updateLiens:*opt->liens total:opt->lien_tot];
@@ -169,7 +169,7 @@ static void __cdecl my_filesave(t_hts_callbackarg * carg, httrackp * opt, const 
         
         [f updateAdvancement:1];
 
-        [[s_logic delegate] coreLogicPageAdded:s_logic];
+        [[s_logic delegate] coreLogicPageAdded:s_logic lien:sfile];
     }];
 
     [[NSOperationQueue mainQueue] waitUntilAllOperationsAreFinished];
@@ -247,18 +247,20 @@ static int my_xfrstatus(t_hts_callbackarg * carg, httrackp * opt, lien_back* bac
     struct tm *tm_s = convert_time_rfc822(&buffer, back->r.lastmodified);
     time_t t = mktime(tm_s);
     NSDate* nsd = [[NSDate alloc] initWithTimeIntervalSince1970:t];
+    NSString* path = [NSString stringWithUTF8String:back->url_sav];
+    
+    MyDowloadableFile* f = [ModelsApp addPathComponents:components2 toArborescence:[s_logic websites] atCompletePath:path createdAt:[nsd autorelease]];
+    
+    [s_logic.myBacking updateOneBacking:back];
+    [s_logic.myLiens updateLiens:*opt->liens total:opt->lien_tot];
     
     [[NSOperationQueue mainQueue] addOperationWithBlock:^{
         BOOL changed = NO;
 
-        MyDowloadableFile* f = [ModelsApp addPathComponents:components2 toArborescence:[s_logic websites] atCompletePath:[NSString stringWithUTF8String:back->url_sav] createdAt:[nsd autorelease]];
-                
         changed = [f updateAdvancement:ratio];
         if(changed)
-            [[s_logic delegate] coreLogicPageAdded:s_logic]; // sert juste a refresh le outlineView
+            [[s_logic delegate] coreLogicPageAdded:s_logic lien:path]; // sert juste a refresh le outlineView
         
-        [s_logic.myBacking updateOneBacking:back];
-        [s_logic.myLiens updateLiens:*opt->liens total:opt->lien_tot];
         [[s_logic delegate] coreLogicUpdateLinks:s_logic links:back total:-1];
     }];
 end:
@@ -393,7 +395,8 @@ void buildDirTreeFromHttrack(MyDirectoryElements * dir, NSURL * adress) {
     _httrack_opt->log = stdout;
     _httrack_opt->errlog = stderr;
     _httrack_opt->flush = 1;
-    _httrack_opt->debug = LOG_DEBUG;
+    _httrack_opt->debug = LOG_ERROR;
+//    _httrack_opt->debug = LOG_DEBUG;
     /// profondeur liens externes
     _httrack_opt->extdepth = 1;
     _httrack_opt->nearlink = 1;

@@ -38,6 +38,9 @@ enum {
     IBOutlet NSSegmentedControl* _playpausestopControl;
     IBOutlet NSTextField *_httrSiteUrl;
     
+    /// panel de statistiques generales
+    IBOutlet NSPanel* _httrackStatsPanel;
+
     IBOutlet NSTextField* _httrTotalRecvLabel;
     IBOutlet NSTextField* _httrTotalBytesWrittenLabel;
     IBOutlet NSTextField* _httrTimeStartLabel;
@@ -60,6 +63,10 @@ enum {
     IBOutlet NSTextField* _httrLastConnectLabel;
     IBOutlet NSTextField* _httrLastRequestLabel;
     
+    IBOutlet NSImageView* _httrFavicon;
+    IBOutlet NSTextField* _httrSiteName;
+    
+    /// Preview central
     IBOutlet MonContenuPreview* _contenuPreview;
     
     /// Section des drawers
@@ -77,10 +84,7 @@ enum {
     ///Le panel alternatif pour les stats de téléchargement
     IBOutlet NSPanel* _downloadStatsPanel;
     BOOL _isDownloadsStatsPanelClosing;
-    
-    /// panel de statistiques generales
-    IBOutlet NSPanel* _httrackStatsPanel;
-    
+        
     /// boutons barre du bas
     IBOutlet NSTextField* _nbSockets;
     IBOutlet NSStepper* _stepperSockets;

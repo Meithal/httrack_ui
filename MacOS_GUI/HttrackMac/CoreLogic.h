@@ -20,7 +20,7 @@ void sanitize_save_folder_user_settings(void);
 -(void)coreLogicDownloadWillStart:(CoreLogic*)sender;
 -(void)coreLogicDownloadDidStop:(CoreLogic*)sender;
 -(void)coreLogicDownloadDidPause:(CoreLogic*)sender;
--(void)coreLogicPageAdded:(CoreLogic*)sender;
+-(void)coreLogicPageAdded:(CoreLogic *)sender lien:(NSString*)link;
 -(void)coreLogicUpdateLinks:(CoreLogic *)sender links:(lien_back*)liens total:(int)tot;
 @end
 

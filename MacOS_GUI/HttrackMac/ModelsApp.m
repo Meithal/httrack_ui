@@ -272,26 +272,12 @@ NS_ASSUME_NONNULL_BEGIN
 -(NSUInteger)count {
     return [_backing count];
 }
-//-(TYPED_CONTAINER(NSArray,MyBackingBridge*)*)backing {
-//    return _backing;
-//}
 -(MyBackingBridge*)backAt:(NSUInteger)idx {
     return [_backing objectAtIndex:idx];
 }
 @end
 
 @implementation ModelsApp
-//+ (MyDowloadableFile*)addFile:(NSString *)file toArborescence:(MyDirectoryElements *)arbo sittingAtCompletePath:(NSString*)path createdAt:(NSDate*)date{
-//    MyDowloadableFile*f =[MyDowloadableFile createFromString:file atPath:path createdAt:date];
-//    [[arbo files] addObject:f];
-//    
-//    return f;
-//}
-//+ (MyDirectoryElements *)addDirectory:(NSString *)dirname toArborescene:(MyDirectoryElements *)arbo {
-//    MyDirectoryElements *n =[MyDirectoryElements createFromString:dirname atDepth:[arbo depth] + 1];
-//    [[arbo directories] addObject:n];
-//    return n;
-//}
 +(MyDowloadableFile*)addPathComponents:(TYPED_CONTAINER(NSArray,NSString*)*)comps toArborescence:(MyDirectoryElements *)arbo atCompletePath:(NSString*)complete_path createdAt:(NSDate*)date
 {
     MyDirectoryElements * orig = arbo;

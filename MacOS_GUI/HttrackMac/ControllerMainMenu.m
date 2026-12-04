@@ -241,6 +241,7 @@ static NSToolbarItem* g_sep;
     if(@available(macOS 11.0, *)) {
         [[[NSApplication sharedApplication] mainWindow] setSubtitle:newSubtitle];
     }
+    [_httrSiteName setStringValue:newSubtitle];
 }
 -(void)warnUser:(NSString*)description domain:(NSErrorDomain) domain code:(NSInteger) code
 {
@@ -339,8 +340,12 @@ static NSToolbarItem* g_sep;
     [_playpausestopControl setEnabled:YES forSegment:HTR_CONTROL_STOP];
     [_playpausestopControl setEnabled:YES forSegment:HTR_CONTROL_PLAY];
 }
-- (void)coreLogicPageAdded:(CoreLogic *)sender {
+- (void)coreLogicPageAdded:(CoreLogic *)sender lien:(NSString*)link {
     [[self projectsOutlineView] reloadData];
+    
+    if([[link lastPathComponent] isEqualToString: @"favicon.ico"]) {
+        [_httrFavicon setImage:[[[NSImage alloc] initByReferencingFile:link]autorelease]];
+    }
 }
 - (void)coreLogicUpdateLinks:(CoreLogic *)sender links:(lien_back *)liens total:(int)tot { 
     
