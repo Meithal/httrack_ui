@@ -15,6 +15,9 @@
         <customObject id="-3" userLabel="Application" customClass="NSObject"/>
         <customObject id="Voe-Tx-rLC" customClass="AppDelegate">
             <connections>
+                <outlet property="_globalProgress" destination="rew-Ei-z9c" id="cxt-yb-MoE"/>
+                <outlet property="_logic" destination="YmQ-IQ-Bgp" id="9U9-Kg-KUF"/>
+                <outlet property="_statusBarView" destination="d3a-bv-ifB" id="vdH-IB-xLJ"/>
                 <outlet property="_window" destination="QvC-M9-y7g" id="pT7-U7-HMd"/>
             </connections>
         </customObject>
@@ -726,7 +729,7 @@ DQ
                     </button>
                 </subviews>
             </view>
-            <toolbar key="toolbar" implicitIdentifier="89E57C56-516B-4FD9-ACF6-3089F1500223" centeredItem="Aka-G2-Lya" autosavesConfiguration="NO" showsBaselineSeparator="NO" displayMode="iconOnly" sizeMode="regular" id="34P-3C-a7p">
+            <toolbar key="toolbar" implicitIdentifier="89E57C56-516B-4FD9-ACF6-3089F1500223" autosavesConfiguration="NO" showsBaselineSeparator="NO" displayMode="iconOnly" sizeMode="regular" id="34P-3C-a7p">
                 <allowedToolbarItems>
                     <toolbarItem implicitItemIdentifier="NSToolbarShowColorsItem" id="h1O-xQ-r4q"/>
                     <toolbarItem implicitItemIdentifier="NSToolbarFlexibleSpaceItem" id="HpB-6i-Uuh"/>
@@ -795,7 +798,7 @@ DQ
                 <outlet property="delegate" destination="Voe-Tx-rLC" id="top-28-M4D"/>
                 <outlet property="initialFirstResponder" destination="9g4-Du-4T3" id="Xak-do-Nwo"/>
             </connections>
-            <point key="canvasLocation" x="421.5" y="23.5"/>
+            <point key="canvasLocation" x="422" y="55"/>
         </window>
         <customObject id="Nbn-6H-ZPH" customClass="ControllerMainMenu">
             <connections>
@@ -830,6 +833,8 @@ DQ
                 <outlet property="_logic" destination="YmQ-IQ-Bgp" id="oEC-Sp-lER"/>
                 <outlet property="_myParentWindow" destination="QvC-M9-y7g" id="u19-nV-gTq"/>
                 <outlet property="_playpausestopControl" destination="piV-pD-az3" id="GOD-2k-wqW"/>
+                <outlet property="_progressGlobal" destination="rew-Ei-z9c" id="eUp-Az-kMb"/>
+                <outlet property="_progressLabel" destination="pwh-pD-gUs" id="HDD-Bl-LZs"/>
                 <outlet property="_projectsOutlineScrollView" destination="LTy-Ps-CcN" id="YgO-b5-WDv"/>
                 <outlet property="_projectsOutlineView" destination="508-O8-Dav" id="Zcq-uY-HJI"/>
                 <outlet property="_splitLiens" destination="7mp-kW-WY7" id="jpD-Xk-ian"/>
@@ -1756,7 +1761,7 @@ DQ
                                 </textFieldCell>
                                 <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                             </tableColumn>
-                            <tableColumn identifier="Avancement" editable="NO" width="62" minWidth="10" maxWidth="400" id="jmS-kM-DPA">
+                            <tableColumn identifier="Avancement" editable="NO" width="38" minWidth="10" maxWidth="400" id="jmS-kM-DPA">
                                 <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border">
                                     <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -1807,6 +1812,26 @@ DQ
             </items>
             <point key="canvasLocation" x="-489" y="-117"/>
         </menu>
+        <customView id="d3a-bv-ifB" userLabel="Avancement">
+            <rect key="frame" x="0.0" y="0.0" width="259" height="49"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+            <subviews>
+                <progressIndicator fixedFrame="YES" maxValue="100" doubleValue="50" indeterminate="YES" style="bar" translatesAutoresizingMaskIntoConstraints="NO" id="rew-Ei-z9c">
+                    <rect key="frame" x="20" y="30" width="219" height="20"/>
+                    <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
+                </progressIndicator>
+                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="pwh-pD-gUs">
+                    <rect key="frame" x="18" y="20" width="223" height="13"/>
+                    <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
+                    <textFieldCell key="cell" lineBreakMode="truncatingHead" title="Download" id="8Ye-nv-dyF">
+                        <font key="font" textStyle="caption1" name=".SFNS-Regular"/>
+                        <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+            </subviews>
+            <point key="canvasLocation" x="665.5" y="-307.5"/>
+        </customView>
     </objects>
     <resources>
         <image name="NSFolder" width="32" height="32"/>

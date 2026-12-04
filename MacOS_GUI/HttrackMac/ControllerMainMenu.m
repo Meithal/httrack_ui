@@ -20,6 +20,7 @@ static NSToolbarItem* g_sep;
 -(void) awakeFromNib {
     [_logic setDelegate:self];
     [_logic setLoopCallback:@selector(updateGlobalStats:) withObject:self];
+    [_logic setAvancementCallback:@selector(updateGlobalAdvancement:)];
     
     if(0) { // todo, appli miniature
         [[_myParentWindow contentView] setFrame:NSMakeRect(0, 0, 0, 0)];
@@ -52,6 +53,7 @@ static NSToolbarItem* g_sep;
 -(void) dealloc {
     [_logic setDelegate:nil];
     [_logic setLoopCallback:nil withObject:nil];
+    [_logic setAvancementCallback:nil];
     [_drawerLiens release];
     [_drawerProjets release];
     
@@ -358,6 +360,22 @@ static NSToolbarItem* g_sep;
 -(IBAction)nbSocketsStepper:(id)sender {
     
 }
+- (void)updateGlobalAdvancement:(DownloadAvancement*)da {
+    [_progressGlobal setIndeterminate:NO];
+    [_progressGlobal setMinValue:0];
+    [_progressGlobal setMaxValue:da->lien_max];
+    [_progressGlobal setDoubleValue:da->lien_n];
+    [_progressLabel setStringValue:[NSString stringWithFormat:@"%@: %d%% (%d/%d) links parsed", da->site_name, (int)da->lien_n * 100 / (int)da->lien_max, (int)da->lien_n, (int)da->lien_max]];
+    
+    if(@available(macOS 11.0, *)) {
+        if(da->lien_n > 1 && da->lien_n == da->lien_max) {
+            [[[NSApplication sharedApplication] mainWindow] setSubtitle:@"Website archiver"];
+        } else {
+            [[[NSApplication sharedApplication] mainWindow] setSubtitle:[NSString stringWithFormat:@"%@: %d%% (%d/%d)", da->site_name, (int)da->lien_n * 100 / (int)da->lien_max, (int)da->lien_n, (int)da->lien_max]];
+        }
+    }
+
+}
 @end
 
 @implementation MonContenuPreview
@@ -440,6 +458,7 @@ static NSToolbarItem* g_sep;
                 sv = [[NSScrollView alloc] initWithFrame:self.bounds];
             }
             [tv setAutoresizingMask:self.autoresizingMask];
+            [tv setAllowsUndo:YES];
             [sv setAutoresizingMask:self.autoresizingMask];
             
             [sv setHasVerticalScroller:YES];
@@ -874,18 +893,7 @@ static NSToolbarItem* g_sep;
 }
 @end
 
-@implementation ProgressCell
-
-//-(void)awakeFromNib {
-    //self.controlView = [NSControl alloc]
-//}
-
-@end
-
 @implementation MainToolbarDelegate
--(void)awakeFromNib {
-    
-}
 - (nullable NSToolbarItem *)toolbar:(NSToolbar *)toolbar itemForItemIdentifier:(NSToolbarItemIdentifier)itemIdentifier willBeInsertedIntoToolbar:(BOOL)flag {
     if([itemIdentifier isEqualTo:IDENTIFIER_toolbar_main_separator]) {
         if(g_sep)

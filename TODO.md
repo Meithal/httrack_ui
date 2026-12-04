@@ -59,8 +59,11 @@ Taches
 - [x] ... Mettre un bouton de pause lors du telechargement
 - [x] ... Avoir un feedback qu'une copie est en cours
 - [x] ... Quand la fenetre associée est fermée, arrêter le thread de copie (?)
-- [ ] ...... Avoir un systeme de background worker qui continue la copie meme quand le programme est arrêté et qui s'y reconnecte quand le programme est redémarré ? https://developer.apple.com/documentation/foundation/nsconnection + https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DistrObjects/Concepts/connections.html - https://developer.apple.com/documentation/backgroundassets/badownloaderextension-qwaw pour macos 10.13 > Voir aussi les status bar https://developer.apple.com/documentation/appkit/nsstatusbar + https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/StatusBar/StatusBar.html
-- [ ] ......... Pour les version modernes, utiliser Target template "Background Download"
+- [x] ...... Avoir un systeme de background worker qui continue la copie meme quand le programme est arrêté et qui s'y reconnecte quand le programme est redémarré ? https://developer.apple.com/documentation/foundation/nsconnection + https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DistrObjects/Concepts/connections.html - https://developer.apple.com/documentation/backgroundassets/badownloaderextension-qwaw pour macos 10.13 > Voir aussi les status bar https://developer.apple.com/documentation/appkit/nsstatusbar + https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/StatusBar/StatusBar.html
+- [ ] ......... Creer une seconde application et l'inclure en tant que plugin (< macos 10.6)
+- [ ] ......... Pour les version modernes, utiliser Target template "Background Download" (non)
+- [x] ......... Plus simplement il existe [NSApp setActivationPolicy:NSApplicationActivationPolicyAccessory]
+- [x] ............ Ne lancer le StatusItem que si un téléchargement est en cours.
 - [x] Afficher hts_stat_struct update
 - [ ] ... Afficher les warnings, les infos et les erreurs
 - [x] Autocompletion avec sites deja existants <https://developer.apple.com/library/archive/samplecode/SearchField/Introduction/Intro.html#//apple_ref/doc/uid/DTS10004112-Intro-DontLinkElementID_2>
@@ -88,6 +91,7 @@ Taches
 - [ ] ......... Prendre en compte la taille reelle des enfants 
 - [x] ... Faire en sorte que ce listing se mette a jour en temps reel
 - [x] ... Le listing doit se faire sur un thread different
+- [~] ... L'avancement ne doit pas s'afficher quand le fichier est totalement téléchargé
 - [x] Avoir une icone a coté de chaque nom de site (favicon)
 - [ ] ... Mettre une option pour desactiver cette option
 - [x] ... Pour le cas où on a plusieurs sites, n'afficher que l'icone maitresse
@@ -176,6 +180,7 @@ Taches
 - [ ] Pouvoir drag et drop une url (page web safari?) sur la fenetre, ou coller du texte
 - [ ] Si on veut telecharger tous les PDF d'une page, separer visiblement les liens d'une certine arborescence d'une autre, et mettre un bouton "telecharger tout d'une arborescence" dans le outliner.
 - [ ] Utiliser NSdocument pour representer la copie d'un site? D'un reseau de sites interconnecté ? Permettrait undo/redo et icloud. Avoir un panel de sites visibles dans "fenetres" et pouvoir en ouvrir plusieurs.
+- [ ] Utilise NSDocument pour MyContentPreview de sorte a pouvoir afficher differents previews de differents fichiers.
 - [ ] Pouvoir customiser en profondeur l'apparence du site avant de l'imprimer en pdf, afficher les images d'un dossier en mosaique par exemple.
 - [ ] Ajouter un pont vers AppleScript
 - [x] ajouter un service de type texte qui permette de telecharger l'URL selectionnee dans safari ou n'importe ou
@@ -195,6 +200,7 @@ Taches
 - [x] Quand dans l'outline on clique sur un fichier html, afficher la page (dans un panel, ou dans la vue principale?)
 - [x] Quand dans l'outline on clique sur une image, afficher l'image (dans un panel, ou dans la vue principale?)
 - [ ] Afficher toutes les images dans un CollectionLayout <https://developer.apple.com/documentation/appkit/nscollectionview>
+- [ ] Ptoposer une collectionViewFlow ppour tout le contenu
 - [ ] Quand dans l'outline on clique sur un dossier zip, afficher son contenu (dans un panel, ou dans la vue principale?)
 - [x] Dans l'outline, a coté de chaque image en afficher une miniature
 - [ ] Utiliser NsWorkBench pour ouvrir safari ou questionner les navigateurs disponibles <https://developer.apple.com/documentation/appkit/nsworkspace>

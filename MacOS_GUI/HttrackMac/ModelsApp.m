@@ -17,7 +17,7 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @implementation MyDowloadableFile
-+ (instancetype)fromString:(NSString *)name atPath:(NSString *)path createdAt:(NSDate*)date parent:(nonnull MyDirectoryElements *)parent{
++ (instancetype)fromString:(NSString *)name atPath:(NSString *)path createdAt:(NSDate*)date parent:(MyDirectoryElements *)parent{
     MyDowloadableFile * me =[[MyDowloadableFile alloc] init];
     if(me) {
         me->_name = [name copy];

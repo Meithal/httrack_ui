@@ -29,13 +29,6 @@ NSString *PREFERENCE_app_style = @"httpack_app_style";
 
 static CoreLogic* s_logic;
 
-/// methodes enrichissant les types de base
-@implementation NSString (NSStringEndsWith)
--(BOOL)endsWithString:(NSString*)string {
-    return [[self substringFromIndex:(self.length - string.length)] isEqualToString:string];
-}
-@end
-
 /// Permet de s'assurer que `preference_default_save_folder` soit jamais nil
 void sanitize_save_folder_user_settings(void) {
     NSUserDefaults* defaults = [NSUserDefaults standardUserDefaults];
@@ -90,6 +83,10 @@ static int __cdecl my_loop(t_hts_callbackarg * carg, httrackp * opt, lien_back *
         
         if([s_logic loopCallback]) { // met a jour l'affichage des stats
             [[s_logic objCallback] performSelector:[s_logic loopCallback] withObject:(id)stats];
+        }
+        
+        if([s_logic avancementCallback]) { // met a jour l'affichage des stats
+            [[s_logic objCallback] performSelector:[s_logic avancementCallback] withObject:[DownloadAvancement withN:lien_n max:lien_tot siteName:[s_logic website_url]]];
         }
         
         /// met a jour les avancements
@@ -196,6 +193,14 @@ static void my_filesave2(t_hts_callbackarg * carg, httrackp * opt, const char *a
 
 static int my_end(t_hts_callbackarg * carg, httrackp * opt) {
     if(0) printf("TOTO my_end\n");
+    
+    [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+        if([s_logic avancementCallback]) { // met a jour l'affichage des stats
+            [[s_logic objCallback] performSelector:[s_logic avancementCallback] withObject:[DownloadAvancement withN:opt->lien_tot max:opt->lien_tot siteName:[s_logic website_url]]];
+        }
+    }];
+
+    
     /* call parent functions if multiple callbacks are chained. you can skip this part, if you don't want previous callbacks to be called. */
     if (CALLBACKARG_PREV_FUN(carg, end) != NULL) {
       /* status is ok on our side, return other callabck's status */
@@ -337,6 +342,7 @@ void buildDirTreeFromHttrack(MyDirectoryElements * dir, NSURL * adress) {
     [_websites release];
     [_my_liens release];
     [_my_backing release];
+    [self->_website_url release];
     
     [super dealloc];
 }
@@ -345,6 +351,12 @@ void buildDirTreeFromHttrack(MyDirectoryElements * dir, NSURL * adress) {
 }
 -(NSObject<CoreLogicDelegate>*)delegate {
     return _delegate;
+}
+-(void)setAvancementCallback:(nullable SEL) callback {
+    _avancementCallback = callback;
+}
+-(SEL)avancementCallback {
+    return _avancementCallback;
 }
 -(void)setLoopCallback:(nullable SEL) callback withObject:(nullable id) obj {
     _loopCallback = callback;
@@ -358,6 +370,9 @@ void buildDirTreeFromHttrack(MyDirectoryElements * dir, NSURL * adress) {
 }
 -(nullable httrackp*)httrack_opt {
     return _httrack_opt;
+}
+-(nullable NSString*) website_url {
+    return  _website_url;
 }
 #pragma mark initHttrack
 -(void)initHttrack:(NSString*)url {
@@ -423,7 +438,7 @@ void buildDirTreeFromHttrack(MyDirectoryElements * dir, NSURL * adress) {
 -(MyDirectoryElements *) websites
 {
     if(_websites == nil) {
-        _websites = [MyDirectoryElements createFromString:@"racine" atDepth:0 withParent:nil];
+        _websites = [[MyDirectoryElements createFromString:@"racine" atDepth:0 withParent:nil] retain];
         [self indexOfDownloadedSites:_websites];
     }
     
@@ -435,6 +450,7 @@ void buildDirTreeFromHttrack(MyDirectoryElements * dir, NSURL * adress) {
     if(_httrack_opt != nil)
         return;
     
+    self->_website_url = [url copy];
     [self initHttrack:url];
     
     NSBlockOperation * operation = [NSBlockOperation blockOperationWithBlock:^{
@@ -568,5 +584,18 @@ void buildDirTreeFromHttrack(MyDirectoryElements * dir, NSURL * adress) {
 
 }
 @end
+
+@implementation DownloadAvancement
++(instancetype) withN:(double)n max:(double)max siteName:(NSString*)name; {
+    DownloadAvancement* da = [[DownloadAvancement alloc] init];
+    if(!da)
+        return nil;
+    da->lien_n = n;
+    da->lien_max = max;
+    da->site_name = name;
+    return [da autorelease];
+}
+@end
+
 
 NS_ASSUME_NONNULL_END

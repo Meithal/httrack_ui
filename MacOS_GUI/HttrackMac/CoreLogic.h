@@ -14,10 +14,6 @@ extern NSString *PREFERENCE_app_style;
 
 void sanitize_save_folder_user_settings(void);
 
-@interface NSString (NSStringEndsWith)
--(BOOL)endsWithString:(NSString*)string;
-@end
-
 @class CoreLogic;
 
 @protocol CoreLogicDelegate<NSObject>
@@ -34,11 +30,13 @@ void sanitize_save_folder_user_settings(void);
     NSObject<CoreLogicDelegate> * _delegate;
     id _objCallback;
     SEL _loopCallback;
+    SEL _avancementCallback;
     enum CoreLogicState {CORELOGIC_STATE_STOPPED,CORELOGIC_STATE_RUNNING, CORELOGIC_STATE_PAUSED} _state;
     MyDirectoryElements * _websites;
     enum CoreLogicLogLevel{CORELOGIC_LOG_NONE, CORELOGIC_LOG_ERROR, CORELOGIC_LOC_DEBUG} _log_level;
     MyLiens* _my_liens;
     MyBacking* _my_backing;
+    NSString* _website_url;
 }
 -(MyDirectoryElements *) websites;
 -(void)dowloadSite:(NSString*) url onError:(void (^)(NSString *, NSErrorDomain, NSInteger)) onError;
@@ -46,6 +44,8 @@ void sanitize_save_folder_user_settings(void);
 -(void)indexOfDownloadedSites:(MyDirectoryElements *) arbo;
 -(void)setDelegate:(nullable NSObject<CoreLogicDelegate>*)newDelegate;
 -(NSObject<CoreLogicDelegate>*)delegate;
+-(void)setAvancementCallback:(nullable SEL) callback ;
+-(SEL)avancementCallback;
 -(void)setLoopCallback:(nullable SEL) callback withObject: (nullable id) obj;
 -(SEL)loopCallback;
 -(id)objCallback;
@@ -59,8 +59,16 @@ void sanitize_save_folder_user_settings(void);
 -(MyLiens*)myLiens;
 -(MyBacking*)myBacking;
 -(void)setDefaultAutocomplete;
+-(nullable NSString*) website_url;
 @end
 
-
+@interface DownloadAvancement : NSObject {
+@public
+    double lien_n;
+    double lien_max;
+    NSString* site_name;
+}
++(instancetype) withN:(double)n max:(double)max siteName:(NSString*)name;
+@end
 
 NS_ASSUME_NONNULL_END

@@ -84,6 +84,10 @@ enum {
     /// boutons barre du bas
     IBOutlet NSTextField* _nbSockets;
     IBOutlet NSStepper* _stepperSockets;
+    
+    /// Barre d'avancement du téléchargement
+    IBOutlet NSProgressIndicator* _progressGlobal;
+    IBOutlet NSTextField* _progressLabel;
 }
 -(void)updateGlobalStats:(hts_stat_struct *) stats;
 -(void)updateState;
@@ -154,10 +158,6 @@ enum {
     IBOutlet NSTableView* _autocompleteTable;
 }
 -(void)updateState;
-@end
-
-@interface ProgressCell : NSCell
-
 @end
 
 @interface MainToolbarDelegate: NSObject <NSToolbarDelegate>
