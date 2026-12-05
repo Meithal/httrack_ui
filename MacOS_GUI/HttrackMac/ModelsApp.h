@@ -40,18 +40,20 @@ NS_ASSUME_NONNULL_BEGIN
     const TYPED_CONTAINER(NSMutableArray,MyDirectoryElements *) * _directories;
     const TYPED_CONTAINER(NSMutableArray,MyDowloadableFile *) * _files;
     int _depth;
+    NSString * _hd_path; // complete absolute path
     MyDirectoryElements* _parent;
     NSString* _alternative_icon_path;
 }
 #if defined(HAS_UNAVAILABLE_ATTRIBUTE)
 +(instancetype)alloc UNAVAILABLE_ATTRIBUTE;
 #endif
-+(instancetype) createFromString:(NSString*)name atDepth:(int)depth withParent:(nullable MyDirectoryElements*)parent;
++(instancetype) createFromString:(NSString*)name atPath:(NSString*)path atDepth:(int)depth withParent:(nullable MyDirectoryElements*)parent;
 /// getters
 -(const NSString*) name;
 -(const TYPED_CONTAINER(NSMutableArray,MyDirectoryElements *) *) directories;
 -(const TYPED_CONTAINER(NSMutableArray,MyDowloadableFile *) *) files;
 -(int) depth;
+-(NSString *) hd_path; // complete absolute path
 /// utils
 //- (NSString *) debugDescription;
 - (int) numberOfChildren;

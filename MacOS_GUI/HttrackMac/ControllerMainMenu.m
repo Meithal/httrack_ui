@@ -644,23 +644,27 @@ static NSToolbarItem* g_sep;
     if([ids count] < 1)
         return;
     
+    if(_current_selection != ids) {
+        [_current_selection release];
+        _current_selection = [ids copy];
+    }
+    
     NSUInteger idx =[ids firstIndex];
     
     MyDowloadableFile* orow = [((ProjectsOutlineView*)notification.object) itemAtRow:idx ];
-    if([orow respondsToSelector:@selector(hd_path)]) { // fichier
+    if([orow class] == [MyDowloadableFile class]) { // fichier
         [((ProjectsOutlineView*)[notification object]).mainController.contenuPreview mainChangePreview:orow.hd_path];
     } else { // repertoire
-        NSUserDefaults* defaults = [NSUserDefaults standardUserDefaults];
-        NSURL * url = [defaults URLForKey:PREFERENCE_default_save_folder]; // TODO: it should become per-project, instead of global
-        
-        [[NSWorkspace sharedWorkspace] openURL:[url URLByAppendingPathComponent:orow.name]];
+        /// TODO: vue maitresse si répertoire
     }
 }
 
 - (NSString *)outlineView:(NSOutlineView *)outlineView toolTipForCell:(NSCell *)cell rect:(NSRectPointer)rect tableColumn:(nullable NSTableColumn *)tableColumn item:(id)item mouseLocation:(NSPoint)mouseLocation {
-    return @"todo";
+    return @"todo"; // TODO: faire ca pour la V1
 }
-
+-(NSIndexSet*)selection {
+    return _current_selection;
+}
 @end
 
 #pragma mark ProjectsOutlineView
@@ -672,6 +676,19 @@ static NSToolbarItem* g_sep;
 -(ControllerMainMenu*)mainController {
     return _mainController;
 }
+- (BOOL)validateMenuItem:(NSMenuItem *)menuItem {
+
+    switch([menuItem tag]) {
+        case 0: // @"show_headers":
+            [menuItem setState:[self headerView] != nil];
+            return true;
+        case 1: { // @"show_in_finder":
+            NSIndexSet* idxs = [(ProjectsDataSource*)[self dataSource] selection];
+            
+            return [idxs count] > 0 ;
+        }
+    }
+}
 -(IBAction)toggleHeadersVisible:(id)sender {
     if([self headerView] == nil) {
         [self setHeaderView:[[[NSTableHeaderView alloc] init] autorelease] ];
@@ -679,9 +696,17 @@ static NSToolbarItem* g_sep;
         [self setHeaderView:nil]; // we suppose it is auto released
     }
 }
-- (BOOL)validateMenuItem:(NSMenuItem *)menuItem {
-    [menuItem setState:[self headerView] != nil];
-    return true;
+-(IBAction)showInFinder:(id)sender {
+    NSIndexSet* idxs = [(ProjectsDataSource*)[self dataSource] selection];
+
+    NSUInteger i;
+    for(i=[idxs firstIndex]; i <= [idxs lastIndex]; i = [idxs indexGreaterThanIndex:i]) {
+        NSUserDefaults* defaults = [NSUserDefaults standardUserDefaults];
+        NSURL * url = [defaults URLForKey:PREFERENCE_default_save_folder]; // TODO: it should become per-project, instead of global
+        
+        [[NSWorkspace sharedWorkspace] openURL:[NSURL fileURLWithPath:[[self itemAtRow:i] hd_path]]];
+
+    }
 }
 @end
 

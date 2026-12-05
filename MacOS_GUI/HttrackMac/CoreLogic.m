@@ -441,7 +441,7 @@ void buildDirTreeFromHttrack(MyDirectoryElements * dir, NSURL * adress) {
 -(MyDirectoryElements *) websites
 {
     if(_websites == nil) {
-        _websites = [[MyDirectoryElements createFromString:@"racine" atDepth:0 withParent:nil] retain];
+        _websites = [[MyDirectoryElements createFromString:@"racine" atPath:[[[NSUserDefaults standardUserDefaults] URLForKey:PREFERENCE_default_save_folder]path] atDepth:0 withParent:nil] retain];
         [self indexOfDownloadedSites:_websites];
     }
     

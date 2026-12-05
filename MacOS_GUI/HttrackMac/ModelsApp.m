@@ -70,10 +70,11 @@ NS_ASSUME_NONNULL_BEGIN
 @end
 
 @implementation MyDirectoryElements
-+(instancetype) createFromString:(NSString *) name atDepth:(int)depth withParent:(nullable MyDirectoryElements *)parent {
++(instancetype) createFromString:(NSString *) name atPath:(NSString*)path atDepth:(int)depth withParent:(nullable MyDirectoryElements *)parent {
     MyDirectoryElements * me =[[MyDirectoryElements alloc] init];
     if(me) {
         me->_name = [name copy];
+        me->_hd_path = [path copy];
         me->_directories = [[NSMutableArray alloc] init];
         me->_files = [[NSMutableArray alloc] init];
         me->_depth = depth;
@@ -84,27 +85,19 @@ NS_ASSUME_NONNULL_BEGIN
 }
 -(void)dealloc {
     [_name release];
+    [_hd_path release];
     [_files release];
     [_directories release];
     [_alternative_icon_path release];
     
     [super dealloc];
 }
-/// Helpers
-//- (NSString *) debugDescription {
-//    return [
-//        NSString stringWithFormat:@"%@, %@ (%d elements)",
-//        [super debugDescription],
-//        [self name],
-//        (int)([self.directories count] + [self.files count])
-//    ];
-//}
-//- (NSString *) description {
-//    return [self debugDescription];
-//}
 /// Getters
 -(const NSString*) name {
     return _name;
+}
+-(const NSString*) hd_path {
+    return _hd_path;
 }
 -(const TYPED_CONTAINER(NSMutableArray, MyDirectoryElements *) *) directories {
     return _directories;
@@ -293,7 +286,8 @@ NS_ASSUME_NONNULL_BEGIN
             }
         }
         /// directory not found, we must create it
-        MyDirectoryElements *n =[MyDirectoryElements createFromString:s atDepth:[arbo depth] + 1 withParent:arbo];
+        NSString*path = [[NSURL URLWithString:s relativeToURL:[NSURL URLWithString:[NSString stringWithFormat:@"%@/",[arbo hd_path]]]] path];
+        MyDirectoryElements *n =[MyDirectoryElements createFromString:s atPath:path atDepth:[arbo depth] + 1 withParent:arbo];
         [[arbo directories] addObject:n];
         arbo = n;
         

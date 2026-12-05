@@ -1814,14 +1814,21 @@ DQ
         <customObject id="VAl-aq-X5T" customClass="MainToolbarDelegate"/>
         <menu id="aKu-fF-4Qh" userLabel="Projects Outline Menu">
             <items>
-                <menuItem title="Show headers" id="M11-5W-JeZ">
+                <menuItem title="Show headers" identifier="show_headers" id="M11-5W-JeZ">
                     <modifierMask key="keyEquivalentModifierMask"/>
                     <connections>
                         <action selector="toggleHeadersVisible:" target="508-O8-Dav" id="kAf-LL-ID9"/>
                     </connections>
                 </menuItem>
+                <menuItem isSeparatorItem="YES" id="Pee-X6-Gvm"/>
+                <menuItem title="Show in Finder..." tag="1" identifier="show_in_finder" id="kc1-LZ-G4c">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="showInFinder:" target="508-O8-Dav" id="hcf-aD-ywI"/>
+                    </connections>
+                </menuItem>
             </items>
-            <point key="canvasLocation" x="-489" y="-117"/>
+            <point key="canvasLocation" x="-489" y="-117.5"/>
         </menu>
         <customView id="d3a-bv-ifB" userLabel="Avancement">
             <rect key="frame" x="0.0" y="0.0" width="259" height="49"/>

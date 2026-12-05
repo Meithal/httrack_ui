@@ -107,7 +107,10 @@ enum {
 {
     //IBOutlet AppDelegate *_delegate;
     IBOutlet CoreLogic* _logic;
+    
+    NSIndexSet* _current_selection;
 }
+-(NSIndexSet*)selection;
 @end
 
 @interface ProjectsOutlineView: NSOutlineView<NSMenuItemValidation>
