@@ -98,12 +98,11 @@ Taches
 - [x] ... Le listing doit se faire sur un thread different
 - [~] ... L'avancement ne doit pas s'afficher quand le fichier est totalement téléchargé
 - [x] Avoir une icone a coté de chaque nom de site (favicon)
-- [ ] ... Mettre une option pour desactiver cette option
 - [x] ... Pour le cas où on a plusieurs sites, n'afficher que l'icone maitresse
 - [x] ...... Modifier httrack pour qu'il s'en charge de la meme façon qu'il le fait avec robots.txt
 - [x] ... L'afficher aussi sur un démarrage à froid.
 - [x] ... L'afficher dans les stats ainsi que le nom du projet en cours de téléchargement.
-- [ ] ...... Si pas de favicon afficher le texte collé au bord, deecaler seulement si il y'a favicon
+- [ ] ...... Si pas de favicon afficher le texte collé au bord, decaler seulement si il y'a favicon
 - [ ] ... Prendre en compte les formats plus recents: 
 - [ ] ...... Legacy Internet Explorer (IE5–IE10) : <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
 - [ ] ...... HTML 5 : <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
@@ -119,6 +118,7 @@ Taches
 - [ ] ...... Javascript added ison : document.querySelector("link[rel~='icon']").href = '/icon.png'
 - [ ] ...... HTTP header icon pour les non HTML (PDF) : Link: </favicon.ico>; rel="icon"; type="image/x-icon"
 - [ ] Avoir un apercu de chaque item
+- [ ] ... vue maitresse pour les dossiers
 - [x] ... image pour image
 - [x] ...... ouvrir l'image dans la zone d'apercu
 - [ ] ...... pouvoir zoomer et dezomer sur l'image
@@ -145,9 +145,6 @@ Taches
 - [ ] Produire nous meme un PDF a partir de chaque page <https://developer.apple.com/documentation/webkit/wkwebview/createpdfwithconfiguration:completionhandler:?language=objc>
 - [ ] Faire une maquette avec une grosse barre d'url en haut
 - [ ] Poposer un backend via nc pour naviguer sur le site en local et aussi proposer un site de test pour tester lle la lib fonctionne bien. il y a egalement htsserver.
-- [ ] Proposer une alternative plus moderne (storyboard? swift?_) <https://stackoverflow.com/questions/27807951/how-to-embed-a-custom-view-xib-in-a-storyboard-scene>
-- [ ] Version téléphone. UIKit ? Catalyst ? SwiftUI pour version universelle ? Optionnel
-- [ ] App Clip ? Widget ?
 - [ ] Pousser la retrompatibilité derrière big sur ? <https://github.com/devernay/xcodelegacy> <cocotron.org>
 - [ ] ... Ajout dlcompat pour les versions anterieures a 2003 https://github.com/cooljeanius/dlcompat-20030629
 - [x] Ajouer un drop down d'urls deja entrées dans le passé
@@ -204,6 +201,7 @@ Taches
 - [ ] Idem pour l'icone de la toolbar qui ouvre un panel
 - [ ] Utiliser PaperKit pour montrer comment les pages sont liées entre elles avec des fleches, en mode Figma, afficher le contenu des pages avec webkit.
 - [x] Faire que le panel de stats soit lié au bouton de la toolbar (qui reste actif tant que le panel est ouvert), ce bouton doit permettre de "toggle" le panel.
+- [ ] ... N'activer le bouton de stats que lorsqu'un téléchargement est en cours
 - [x] Quand dans l'outline on clique sur un fichier html, afficher la page (dans un panel, ou dans la vue principale?)
 - [x] Quand dans l'outline on clique sur une image, afficher l'image (dans un panel, ou dans la vue principale?)
 - [ ] Afficher toutes les images dans un CollectionLayout <https://developer.apple.com/documentation/appkit/nscollectionview>
@@ -214,7 +212,7 @@ Taches
 - [ ] NSSharing service qui compresse le site web et l'envoye par mail & autre.
 - [ ] Utiliser le pasteboard pour automatiquement commencer une copie, aussi un service et pouvoir drag@drop
 - [x] Ouvrir le dossier du site directement en cliquant dessus
-- [ ] Ca serait mieux de pouvoir faire ca via clic droit, un clic sur le dossier devrait ouvrir la vue maitresse.
+- [x] Ca serait mieux de pouvoir faire ca via clic droit, un clic sur le dossier devrait ouvrir la vue maitresse.
 - [ ] Afficher une vue maitresse au lieu de ca
 - [ ] ... La vue maitresse affiche 
 - [ ] ...... le nom du site majeur
@@ -222,9 +220,15 @@ Taches
 - [ ] ...... Son pourcentage d'avancement
 - [ ] ...... la date de sa derniere mise à jour
 - [ ] ...... Son ping
-- [ ] ...... Une vue plus agreable de l'avancement des liens et telechargements que les listings du panel bas 
+- [ ] ...... Une vue plus agreable de l'avancement des liens et telechargements que les listings du panel bas
+- [x] ......... Une prévisualisation des pages
+- [x] ............ Une reglette pour modifier la taille des vignettes
+- [ ] ............ Cette prévisualisation est liée a httrack et affiche la mise a jour en temps reel
+- [ ] ............ Cliquer sur la previsualisation ouvre la page en plein
+- [ ] ............... Un bouton de retour en arriere remet sur la vue maitresse
+- [ ] .................. Au meme lieu que parti, avec la page selectionnée
 - [ ] ... Un lien pour accéder au dossier dans finder
-- [ ] ... Une option de menu contextuel au lieu d'un simple clic pour aller dans le finder
+- [x] ... Une option de menu contextuel au lieu d'un simple clic pour aller dans le finder
 - [ ] Afficher une webview pour se connecter sur le site et recuperer les cookies pour scrapper avec un sessionid valide
 - [ ] Quand un dossier est supprimmé dans le finder, le répercuter dans la vue arborescente
 - [ ] Retelecharger un site pour en faire un historique dans le temps
@@ -264,6 +268,9 @@ dans une status bar <https://developer.apple.com/library/archive/documentation/C
 - [ ] Imprimer le site recopié, regrouper les pages en use seule vue ?
 images séparées ? Version webview allégée (focus lecture).
 - [ ] Implementer restoreState pour retablir l'application apres fermeture : <https://developer.apple.com/fr/videos/play/wwdc2026/289>
+- [ ] Proposer une alternative plus moderne (storyboard? swift?_) <https://stackoverflow.com/questions/27807951/how-to-embed-a-custom-view-xib-in-a-storyboard-scene>
+- [ ] Version téléphone. UIKit ? Catalyst ? SwiftUI pour version universelle ? Optionnel
+- [ ] App Clip ? Widget ?
 
 Quant a Httrack
 ---

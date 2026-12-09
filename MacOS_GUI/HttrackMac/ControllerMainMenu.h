@@ -122,8 +122,13 @@ enum {
 
 @interface MonContenuPreview: NSView<WKUIDelegate, WKNavigationDelegate> {
     NSColor* _fond;
+    IBOutlet CoreLogic* _logic;
+    float _zoom_vignettes;
+    IBOutlet NSSlider* _vignetteSize;
+    NSString*_chemin;
 }
 -(void)mainChangePreview:(NSString*)chemin;
+-(IBAction)zoomVignettes:(id)sender;
 @end
 
 @interface MyToolbarStatsButton: NSToolbarItem<NSWindowDelegate> {

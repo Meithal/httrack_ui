@@ -11,11 +11,13 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
+@class MyDirectoryElements;
+
 @protocol YTPavancement
 -(float)avancement; /// a ratio between 0 and 1 on how much it is completed
+-(MyDirectoryElements*)parent;
 @end
 
-@class MyDirectoryElements;
 @interface MyDowloadableFile : NSObject <YTPavancement> {
     NSString * _name; // without path component
     NSDate * _dateCreated;
@@ -31,7 +33,7 @@ NS_ASSUME_NONNULL_BEGIN
 -(NSString *) name; // without path component
 -(NSDate *) dateCreated;
 -(NSString *) hd_path; // complete absolute path
-- (BOOL)updateAdvancement:(float)ratio;
+-(BOOL)updateAdvancement:(float)ratio;
 -(MyDirectoryElements*)parent;
 @end
 
@@ -55,12 +57,12 @@ NS_ASSUME_NONNULL_BEGIN
 -(int) depth;
 -(NSString *) hd_path; // complete absolute path
 /// utils
-//- (NSString *) debugDescription;
 - (int) numberOfChildren;
 - (float) completionAdvancement;
 - (NSString*) alternativeIconPath;
 - (void) setAlternativeIconPath:(NSString*)path;
-- (nullable MyDirectoryElements*)root;
+- (MyDirectoryElements*)root;
+- (MyDirectoryElements*)parent;
 @end
 
 @interface MyLinkBidge: NSObject {
@@ -104,10 +106,9 @@ NS_ASSUME_NONNULL_BEGIN
 @end
 
 @interface ModelsApp : NSObject
-//+(MyDirectoryElements *)addDirectory:(NSString *)dirname toArborescene:(MyDirectoryElements *)arbo;
-//+(MyDowloadableFile *)addFile:(NSString*) file toArborescence:(MyDirectoryElements *)arbo sittingAtCompletePath:(NSString*) path createdAt:(NSDate*)date;
 /// ajoute une hierarchie de dossiers+fichier, en creant les dossiers intermediaires, cree le fichier ou le retourne
-+(MyDowloadableFile *)addPathComponents:(TYPED_CONTAINER(NSArray,NSString*)*)comps toArborescence:(MyDirectoryElements *)arbo atCompletePath:(NSString*)complete_path createdAt:(NSDate*)date;;
++(MyDowloadableFile *)addPathComponents:(TYPED_CONTAINER(NSArray,NSString*)*)comps toArborescence:(MyDirectoryElements *)arbo atCompletePath:(NSString*)complete_path createdAt:(NSDate*)date;
++(id<YTPavancement>)fromPath:(NSString*)path inArbo:(MyDirectoryElements *)arbo;
 @end
 
 NS_ASSUME_NONNULL_END

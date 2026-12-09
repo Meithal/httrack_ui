@@ -679,6 +679,10 @@
                     <customView clipsToBounds="NO" id="L3y-5D-Mzt" customClass="MonContenuPreview">
                         <rect key="frame" x="0.0" y="32" width="745" height="345"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <connections>
+                            <outlet property="_logic" destination="YmQ-IQ-Bgp" id="mbt-DE-ph2"/>
+                            <outlet property="_vignetteSize" destination="lAT-sw-xqy" id="EjM-yU-w9I"/>
+                        </connections>
                     </customView>
                     <button tag="1234" verticalHuggingPriority="750" id="5Ii-9n-Rqw">
                         <rect key="frame" x="628" y="-5" width="104" height="39"/>
@@ -694,7 +698,7 @@ DQ
                             <action selector="httrDowloadButton:" target="Nbn-6H-ZPH" id="vz4-Dz-N2q"/>
                         </connections>
                     </button>
-                    <button toolTip="Show parsing state" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="3WW-2a-D9f" userLabel="Open Drawer Links">
+                    <button toolTip="Show parsing state" verticalHuggingPriority="750" fixedFrame="YES" id="3WW-2a-D9f" userLabel="Open Drawer Links">
                         <rect key="frame" x="602" y="4" width="26" height="23"/>
                         <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxY="YES"/>
                         <buttonCell key="cell" type="roundTextured" bezelStyle="texturedRounded" image="info.circle" catalog="system" imagePosition="only" alignment="center" lineBreakMode="truncatingTail" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="4a6-Q6-CWp">
@@ -705,7 +709,7 @@ DQ
                             <action selector="toggleLinksDrawer:" target="Nbn-6H-ZPH" id="VLk-K7-Ibm"/>
                         </connections>
                     </button>
-                    <button hidden="YES" toolTip="Change the orientation of the statistics separator" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="BgU-dC-CVk" userLabel="Rotate Drawer Links Split">
+                    <button hidden="YES" toolTip="Change the orientation of the statistics separator" verticalHuggingPriority="750" fixedFrame="YES" id="BgU-dC-CVk" userLabel="Rotate Drawer Links Split">
                         <rect key="frame" x="570" y="4" width="26" height="23"/>
                         <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxY="YES"/>
                         <buttonCell key="cell" type="roundTextured" bezelStyle="texturedRounded" image="rotate.right.fill" catalog="system" imagePosition="only" alignment="center" lineBreakMode="truncatingTail" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="8Nd-hP-W8h">
@@ -716,7 +720,7 @@ DQ
                             <action selector="rotateSplitStats:" target="Nbn-6H-ZPH" id="Wm3-YD-8Pr"/>
                         </connections>
                     </button>
-                    <button hidden="YES" toolTip="Detach statistics" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="DB2-nk-Lcb" userLabel="Detach Drawer Links">
+                    <button hidden="YES" toolTip="Detach statistics" verticalHuggingPriority="750" fixedFrame="YES" id="DB2-nk-Lcb" userLabel="Detach Drawer Links">
                         <rect key="frame" x="538" y="4" width="26" height="23"/>
                         <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxY="YES"/>
                         <buttonCell key="cell" type="roundTextured" bezelStyle="texturedRounded" image="bird" catalog="system" imagePosition="only" alignment="center" lineBreakMode="truncatingTail" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="Xai-gv-OBJ">
@@ -727,6 +731,16 @@ DQ
                             <action selector="detachStats:" target="Nbn-6H-ZPH" id="Wik-5i-GBj"/>
                         </connections>
                     </button>
+                    <slider hidden="YES" toolTip="Size of the vignettes in the preview area." verticalHuggingPriority="750" fixedFrame="YES" id="lAT-sw-xqy">
+                        <rect key="frame" x="437" y="-1" width="96" height="28"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxY="YES"/>
+                        <sliderCell key="cell" state="on" alignment="left" maxValue="100" doubleValue="50" tickMarkPosition="above" numberOfTickMarks="10" sliderType="linear" id="fVo-Vi-zM9">
+                            <font key="font" metaFont="system" size="12"/>
+                        </sliderCell>
+                        <connections>
+                            <action selector="zoomVignettes:" target="L3y-5D-Mzt" id="1NV-8p-WSS"/>
+                        </connections>
+                    </slider>
                 </subviews>
             </view>
             <toolbar key="toolbar" implicitIdentifier="89E57C56-516B-4FD9-ACF6-3089F1500223" autosavesConfiguration="NO" showsBaselineSeparator="NO" displayMode="iconOnly" sizeMode="regular" id="34P-3C-a7p">
@@ -1821,14 +1835,14 @@ DQ
                     </connections>
                 </menuItem>
                 <menuItem isSeparatorItem="YES" id="Pee-X6-Gvm"/>
-                <menuItem title="Show in Finder..." tag="1" identifier="show_in_finder" id="kc1-LZ-G4c">
+                <menuItem title="Open with Finder..." tag="1" identifier="show_in_finder" id="kc1-LZ-G4c">
                     <modifierMask key="keyEquivalentModifierMask"/>
                     <connections>
                         <action selector="showInFinder:" target="508-O8-Dav" id="hcf-aD-ywI"/>
                     </connections>
                 </menuItem>
             </items>
-            <point key="canvasLocation" x="-489" y="-117.5"/>
+            <point key="canvasLocation" x="-463" y="-118"/>
         </menu>
         <customView id="d3a-bv-ifB" userLabel="Avancement">
             <rect key="frame" x="0.0" y="0.0" width="259" height="49"/>

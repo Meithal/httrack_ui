@@ -63,7 +63,7 @@ NS_ASSUME_NONNULL_BEGIN
     _downloadAdvancement = ratio;
     return old != ratio;
 }
-- (nonnull MyDirectoryElements *)parent {
+- (MyDirectoryElements *)parent {
     return _parent;
 }
 
@@ -148,11 +148,14 @@ NS_ASSUME_NONNULL_BEGIN
         return 1.0;
     return (float)completedFiles / total;
 }
-- (nullable MyDirectoryElements *)root {
+- (MyDirectoryElements *)root {
     MyDirectoryElements* root = self;
     while(root->_parent)
         root = root->_parent;
     return root;
+}
+- (MyDirectoryElements*)parent {
+    return _parent;
 }
 
 @end
@@ -317,6 +320,11 @@ NS_ASSUME_NONNULL_BEGIN
     file_found:;
     
     return f;
+}
++(id<YTPavancement>)fromPath:(NSString*)path inArbo:(MyDirectoryElements *)arbo {
+    NSString*rel = [NSString stringWithUTF8String:[path UTF8String] + [[arbo hd_path] length]+1];
+    NSURL* url = [NSURL URLWithString:rel];
+    return [ModelsApp addPathComponents:[url pathComponents] toArborescence:arbo atCompletePath:path createdAt:[NSDate date]];
 }
 @end
 

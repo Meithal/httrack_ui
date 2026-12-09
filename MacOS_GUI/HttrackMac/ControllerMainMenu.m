@@ -1,6 +1,7 @@
 #if defined(__clang__) /** we are using gcc only to check retrocomp, do not fill the error log with system headers incompatibilities */
 #import <AppKit/AppKit.h>
 #import <WebKit/WebKit.h>
+#import <QuickLookThumbnailing/QuickLookThumbnailing.h>
 #endif
 
 #import "htscore.h"
@@ -383,12 +384,26 @@ static NSToolbarItem* g_sep;
 }
 @end
 
+#define VIG_MIN_ZOOM 0.5
+#define VIG_MAX_ZOOM 2.0
+#define VIG_HEIGHT 297
+#define VIG_WIDTH 210
+
 @implementation MonContenuPreview
 -(void)awakeFromNib {
     NSImage* back = [NSImage imageNamed:@"TexturedFullScreen"];
     if(back) {
         _fond = [[NSColor colorWithPatternImage:back] retain];
     }
+    _chemin = nil;
+    _zoom_vignettes = 1.0; /// TODO: sauvegarder cette valeur
+    /// pour la conserver au redemarrage
+    
+    float maxv = [_vignetteSize maxValue];
+    float minv = [_vignetteSize minValue];
+    float ratio = (_zoom_vignettes - VIG_MIN_ZOOM) / (VIG_MAX_ZOOM - VIG_MIN_ZOOM);
+    float vratio = ratio * maxv + minv;
+    [_vignetteSize setIntValue:vratio];
 }
 -(void)dealloc {
     [_fond release];
@@ -406,12 +421,25 @@ static NSToolbarItem* g_sep;
         NSRectFill(dirtyRect);
     }
 }
+-(IBAction)zoomVignettes:(id)sender {
+    float val = [sender floatValue];
+    float dv = [_vignetteSize maxValue] - [_vignetteSize minValue];
+    float v = val - [_vignetteSize minValue];
+    float vratio = v / dv;
+    float ratio = vratio * (VIG_MAX_ZOOM-VIG_MIN_ZOOM) + VIG_MIN_ZOOM;
+    _zoom_vignettes = ratio;
+    if(_chemin)
+        [self mainChangePreview:_chemin];
+}
 -(void)mainChangePreview:(NSString*)chemin {
+    if(_chemin != chemin) {
+        [_chemin release];
+        _chemin = [chemin copy];
+    }
     if(0) { /// a garder en tete pour comment envoyer des notifications plus tard
         //NSBeginCriticalAlertSheet(@"hello", @"ok?", @"nvm", @"what", [NSApp mainWindow], nil, nil, nil, NULL, @"Un truc s'est mal passé");
         NSAlert * na = [[NSAlert alloc] init];
         //NSDottedFrameRect(NSMakeRect(10, 10, 400, 300));
-        //NSDrawButton(<#NSRect rect#>, <#NSRect clipRect#>)
 
         NSString* s = @("foo");
         [NSColor underPageBackgroundColor];
@@ -420,8 +448,113 @@ static NSToolbarItem* g_sep;
     for (NSView* v in [self subviews]) {
         [v removeFromSuperview];
     }
+    BOOL should_show_vignette_slider = NO;
+
+    BOOL isDir;
+    if(![[NSFileManager defaultManager] fileExistsAtPath:chemin isDirectory:&isDir])
+        return;
     
-    if([chemin.pathExtension.lowercaseString isEqualTo:@"html"]) {
+    if (isDir) {
+        if(@available(macOS 10.15, *)) {
+            /// TODO: systeme avec webview takeSnapshotWithConfiguration
+            /// pour version antererieures
+            should_show_vignette_slider = YES;
+            
+            NSView *v;
+            NSRect contentRect;
+            if(@available(macOS 11.0, *)) {
+                contentRect = self.safeAreaRect;
+            } else {
+                contentRect = self.bounds;
+            }
+            
+            NSScrollView* sv;
+            v = [[NSView alloc] initWithFrame: NSInsetRect(contentRect, 20.f, 20.f)];
+
+            sv = [[NSScrollView alloc] initWithFrame:contentRect];
+            [sv setDrawsBackground:YES];
+            
+            MyDirectoryElements* dir = [[ModelsApp fromPath:[NSString stringWithFormat:@"%@/.", chemin] inArbo:[_logic websites]] parent];
+            
+            int line_width = (VIG_WIDTH*_zoom_vignettes + 16) * floor([sv frame].size.width/(VIG_WIDTH*_zoom_vignettes + 16));
+            
+            [v setFrame:NSMakeRect(contentRect.origin.x, contentRect.origin.y,
+                                   line_width,
+                                   16 + (VIG_HEIGHT*_zoom_vignettes + 36)
+                                   * (((int)(contentRect.origin.x + ([[dir files] count] - 1) * (VIG_WIDTH*_zoom_vignettes + 16))/line_width)) + (VIG_HEIGHT*_zoom_vignettes + 36)
+                                   )
+            ];
+
+            NSUInteger i, ct;
+            for(i = 0, ct = [[dir files] count]; i < ct; i++) {
+                MyDowloadableFile*f = [[dir files] objectAtIndex:i];
+                if([[[NSURL URLWithString:[f name]] pathExtension] isEqualToString:@"html"]) {
+                    NSURL* full_url = [NSURL fileURLWithPath:[f hd_path]];
+                    [[QLThumbnailGenerator sharedGenerator] generateBestRepresentationForRequest:[[QLThumbnailGenerationRequest alloc]initWithFileAtURL:full_url size:CGSizeMake(VIG_WIDTH*_zoom_vignettes, VIG_HEIGHT*_zoom_vignettes) scale:_zoom_vignettes representationTypes:QLThumbnailGenerationRequestRepresentationTypeThumbnail] completionHandler:^(QLThumbnailRepresentation * _Nullable thumbnail, NSError * _Nullable error) {
+                        //NSLog(@"%@ - %@", thumbnail, error);
+                        
+                        NSImageView *iv =[NSImageView imageViewWithImage:[thumbnail NSImage]];
+                        NSTextField *tf= [NSTextField labelWithString:[f name]];
+
+                        [iv setToolTip:[f name]];
+                        [iv setFrame:NSMakeRect(
+                            20 + (int)(i * (VIG_WIDTH*_zoom_vignettes + 16))%line_width,
+                            16 + v.frame.size.height - (VIG_HEIGHT*_zoom_vignettes + 36)
+                            * (1 + ((int)(contentRect.origin.x + i * (VIG_WIDTH*_zoom_vignettes + 16))/line_width)),
+                            VIG_WIDTH*_zoom_vignettes,
+                            VIG_HEIGHT*_zoom_vignettes
+                        )];
+                        [tf setToolTip:[f name]];
+                        [[tf cell] setTruncatesLastVisibleLine:YES];
+                        [tf setFrame:NSMakeRect([iv frame].origin.x, [iv frame].origin.y - [tf bounds].size.height, [iv bounds].size.width, [tf bounds].size.height)];
+                        [iv setAutoresizingMask:NSViewMaxXMargin | NSViewMinYMargin ];
+                        [tf setAutoresizingMask:NSViewMaxXMargin | NSViewMinYMargin ];
+                        
+                        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+                            [v addSubview:iv];
+                            [v addSubview:tf];
+                        }];
+                        
+                    }];
+                    //                NSImage*im = [[NSWorkspace sharedWorkspace] iconForFile:[f hd_path]];
+                    //                NSImageRep*imr = [im bestRepresentationForRect:NSMakeRect(0, 0, 100, 200) context:nil hints:nil];
+                    //                NSImage*imf = [[NSImage alloc] initWithData:[im TIFFRepresentation]];
+                    //[imf addRepresentation:];
+                }
+            }
+            
+            [v setAutoresizingMask:NSViewMaxXMargin|NSViewMinXMargin|NSViewMinYMargin|NSViewMaxYMargin];
+            [sv setAutoresizingMask:self.autoresizingMask];
+            [sv setHasVerticalScroller:YES];
+            [sv setHasHorizontalScroller:YES];
+            
+            [sv setDocumentView:v];
+            [sv renewGState];
+            
+            [v autorelease];
+            [sv autorelease];
+            
+            [self addSubview:sv];
+        } else {
+            // WKWebView* wv = [[WKWebView alloc] initWithFrame:NSMakeRect(0, 0, 200, 300) configuration:[[[WKWebViewConfiguration alloc]init]autorelease]];
+            //[wv loadFileURL:full_url allowingReadAccessToURL:[NSURL fileURLWithPath:[[f parent] hd_path]]];
+            //                WKSnapshotConfiguration* wsnc = [[WKSnapshotConfiguration alloc] init];
+            //                [wsnc setAfterScreenUpdates:YES];
+            //                [wsnc setRect:CGRectMake(0, 0, 200, 300)];
+            //                [wsnc setSnapshotWidth:[NSNumber numberWithInt:200]];
+            //                WKNavigation*nav =  [wv loadRequest:[NSURLRequest requestWithURL:[NSURL fileURLWithPath:[f hd_path]]]];
+            //
+            //                [wv takeSnapshotWithConfiguration:[wsnc autorelease] completionHandler:^(NSImage* im, NSError*err){
+            //                    NSImageView* iv = [NSImageView imageViewWithImage:im];
+            //                    [iv setFrame:NSMakeRect(self.frame.origin.x, self.frame.origin.y, self.frame.size.width, self.frame.size.height)];
+            //                    [iv setAutoresizingMask:self.autoresizingMask];
+            //
+            //                    [v addSubview:iv];
+            //                }];
+            //[wv release];
+        }
+
+    } else if ([chemin.pathExtension.lowercaseString isEqualTo:@"html"]) {
         WKWebViewConfiguration* wvc = [[WKWebViewConfiguration alloc] init];
         WKWebView* wv;
         if(@available(macOS 11.0, *)) {
@@ -484,7 +617,7 @@ static NSToolbarItem* g_sep;
         }
     }
     
-
+    [_vignetteSize setHidden:!should_show_vignette_slider];
 }
 - (void)webView:(WKWebView *)webView decidePolicyForNavigationAction:(WKNavigationAction *)navigationAction decisionHandler:(void (^)(WKNavigationActionPolicy))decisionHandler {
     decisionHandler(WKNavigationActionPolicyAllow);
@@ -652,11 +785,11 @@ static NSToolbarItem* g_sep;
     NSUInteger idx =[ids firstIndex];
     
     MyDowloadableFile* orow = [((ProjectsOutlineView*)notification.object) itemAtRow:idx ];
-    if([orow class] == [MyDowloadableFile class]) { // fichier
+//    if([orow class] == [MyDowloadableFile class]) { // fichier
         [((ProjectsOutlineView*)[notification object]).mainController.contenuPreview mainChangePreview:orow.hd_path];
-    } else { // repertoire
-        /// TODO: vue maitresse si répertoire
-    }
+//    } else { // repertoire
+//        /// TODO: vue maitresse si répertoire
+//    }
 }
 
 - (NSString *)outlineView:(NSOutlineView *)outlineView toolTipForCell:(NSCell *)cell rect:(NSRectPointer)rect tableColumn:(nullable NSTableColumn *)tableColumn item:(id)item mouseLocation:(NSPoint)mouseLocation {
