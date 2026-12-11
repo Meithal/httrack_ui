@@ -223,8 +223,8 @@ Taches
 - [ ] ...... Une vue plus agreable de l'avancement des liens et telechargements que les listings du panel bas
 - [x] ......... Une prévisualisation des pages
 - [x] ............ Une reglette pour modifier la taille des vignettes
-- [ ] ............ Cette prévisualisation est liée a httrack et affiche la mise a jour en temps reel
-- [ ] ............ Cliquer sur la previsualisation ouvre la page en plein
+- [x] ............ Cette prévisualisation est liée a httrack et affiche la mise a jour en temps reel
+- [ ] ............ Cliquer sur la previsualisation ouvre la page en plein (NSImageButton)
 - [ ] ............... Un bouton de retour en arriere remet sur la vue maitresse
 - [ ] .................. Au meme lieu que parti, avec la page selectionnée
 - [ ] ... Un lien pour accéder au dossier dans finder

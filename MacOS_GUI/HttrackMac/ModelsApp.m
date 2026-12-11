@@ -19,6 +19,7 @@ NS_ASSUME_NONNULL_BEGIN
 @implementation MyDowloadableFile
 + (instancetype)fromString:(NSString *)name atPath:(NSString *)path createdAt:(NSDate*)date parent:(MyDirectoryElements *)parent{
     MyDowloadableFile * me =[[MyDowloadableFile alloc] init];
+    
     if(me) {
         me->_name = [name copy];
         me->_hd_path = [path copy];
@@ -26,6 +27,7 @@ NS_ASSUME_NONNULL_BEGIN
         me->_parent = parent; /// no retain to avoid cycle
         
         me->_downloadAdvancement = -1;
+        
     }
     return [me autorelease];
 }
@@ -157,7 +159,15 @@ NS_ASSUME_NONNULL_BEGIN
 - (MyDirectoryElements*)parent {
     return _parent;
 }
-
+- (NSArray<MyDowloadableFile*>*)filesWithExtension:(NSString*)extension {
+    NSMutableArray* arr = [[NSMutableArray alloc] init];
+    for (int i = 0; i < [_files count]; i++) {
+        if([[[[_files objectAtIndex:i] name] pathExtension] isEqualToString:extension])
+            [arr addObject:[_files objectAtIndex:i]];
+    }
+    
+    return [arr autorelease];
+}
 @end
 
 @implementation MyLinkBidge

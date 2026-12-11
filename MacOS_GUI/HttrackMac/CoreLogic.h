@@ -12,6 +12,9 @@ extern NSString *PREFERENCE_autocomplete_copied_sites;
 extern NSString *PREFERENCE_default_save_folder;
 extern NSString *PREFERENCE_app_style;
 
+extern NSNotificationName MyNotificationFileAdded;
+
+
 void sanitize_save_folder_user_settings(void);
 
 @class CoreLogic;

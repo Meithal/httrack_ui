@@ -698,7 +698,7 @@ DQ
                             <action selector="httrDowloadButton:" target="Nbn-6H-ZPH" id="vz4-Dz-N2q"/>
                         </connections>
                     </button>
-                    <button toolTip="Show parsing state" verticalHuggingPriority="750" fixedFrame="YES" id="3WW-2a-D9f" userLabel="Open Drawer Links">
+                    <button toolTip="Show parsing state" verticalHuggingPriority="750" id="3WW-2a-D9f" userLabel="Open Drawer Links">
                         <rect key="frame" x="602" y="4" width="26" height="23"/>
                         <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxY="YES"/>
                         <buttonCell key="cell" type="roundTextured" bezelStyle="texturedRounded" image="info.circle" catalog="system" imagePosition="only" alignment="center" lineBreakMode="truncatingTail" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="4a6-Q6-CWp">
@@ -709,7 +709,7 @@ DQ
                             <action selector="toggleLinksDrawer:" target="Nbn-6H-ZPH" id="VLk-K7-Ibm"/>
                         </connections>
                     </button>
-                    <button hidden="YES" toolTip="Change the orientation of the statistics separator" verticalHuggingPriority="750" fixedFrame="YES" id="BgU-dC-CVk" userLabel="Rotate Drawer Links Split">
+                    <button hidden="YES" toolTip="Change the orientation of the statistics separator" verticalHuggingPriority="750" id="BgU-dC-CVk" userLabel="Rotate Drawer Links Split">
                         <rect key="frame" x="570" y="4" width="26" height="23"/>
                         <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxY="YES"/>
                         <buttonCell key="cell" type="roundTextured" bezelStyle="texturedRounded" image="rotate.right.fill" catalog="system" imagePosition="only" alignment="center" lineBreakMode="truncatingTail" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="8Nd-hP-W8h">
@@ -720,7 +720,7 @@ DQ
                             <action selector="rotateSplitStats:" target="Nbn-6H-ZPH" id="Wm3-YD-8Pr"/>
                         </connections>
                     </button>
-                    <button hidden="YES" toolTip="Detach statistics" verticalHuggingPriority="750" fixedFrame="YES" id="DB2-nk-Lcb" userLabel="Detach Drawer Links">
+                    <button hidden="YES" toolTip="Detach statistics" verticalHuggingPriority="750" id="DB2-nk-Lcb" userLabel="Detach Drawer Links">
                         <rect key="frame" x="538" y="4" width="26" height="23"/>
                         <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxY="YES"/>
                         <buttonCell key="cell" type="roundTextured" bezelStyle="texturedRounded" image="bird" catalog="system" imagePosition="only" alignment="center" lineBreakMode="truncatingTail" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="Xai-gv-OBJ">
@@ -731,11 +731,11 @@ DQ
                             <action selector="detachStats:" target="Nbn-6H-ZPH" id="Wik-5i-GBj"/>
                         </connections>
                     </button>
-                    <slider hidden="YES" toolTip="Size of the vignettes in the preview area." verticalHuggingPriority="750" fixedFrame="YES" id="lAT-sw-xqy">
+                    <slider hidden="YES" toolTip="Size of the vignettes in the preview area." verticalHuggingPriority="750" id="lAT-sw-xqy">
                         <rect key="frame" x="437" y="-1" width="96" height="28"/>
                         <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxY="YES"/>
                         <sliderCell key="cell" state="on" alignment="left" maxValue="100" doubleValue="50" tickMarkPosition="above" numberOfTickMarks="10" sliderType="linear" id="fVo-Vi-zM9">
-                            <font key="font" metaFont="system" size="12"/>
+                            <font key="font" metaFont="cellTitle"/>
                         </sliderCell>
                         <connections>
                             <action selector="zoomVignettes:" target="L3y-5D-Mzt" id="1NV-8p-WSS"/>
@@ -812,7 +812,7 @@ DQ
                 <outlet property="delegate" destination="Voe-Tx-rLC" id="top-28-M4D"/>
                 <outlet property="initialFirstResponder" destination="9g4-Du-4T3" id="Xak-do-Nwo"/>
             </connections>
-            <point key="canvasLocation" x="422" y="55"/>
+            <point key="canvasLocation" x="421.5" y="54.5"/>
         </window>
         <customObject id="Nbn-6H-ZPH" customClass="ControllerMainMenu">
             <connections>

@@ -27,6 +27,10 @@ NSString *PREFERENCE_autocomplete_copied_sites = @"httpack_autocomplete_copied_s
 NSString *PREFERENCE_default_save_folder = @"httpack_default_save_folder";
 NSString *PREFERENCE_app_style = @"httpack_app_style";
 
+/// Notifications
+NSNotificationName MyNotificationFileAdded = @"MyNotificationFileAdded";
+
+
 static CoreLogic* s_logic;
 
 /// Permet de s'assurer que `preference_default_save_folder` soit jamais nil
@@ -199,7 +203,6 @@ static int my_end(t_hts_callbackarg * carg, httrackp * opt) {
             [[s_logic objCallback] performSelector:[s_logic avancementCallback] withObject:[DownloadAvancement withN:opt->lien_tot max:opt->lien_tot siteName:[s_logic website_url]]];
         }
     }];
-
     
     /* call parent functions if multiple callbacks are chained. you can skip this part, if you don't want previous callbacks to be called. */
     if (CALLBACKARG_PREV_FUN(carg, end) != NULL) {
@@ -262,6 +265,8 @@ static int my_xfrstatus(t_hts_callbackarg * carg, httrackp * opt, lien_back* bac
             [[s_logic delegate] coreLogicPageAdded:s_logic lien:path]; // sert juste a refresh le outlineView
         
         [[s_logic delegate] coreLogicUpdateLinks:s_logic links:back total:-1];
+        
+        [[NSNotificationCenter defaultCenter] postNotificationName:MyNotificationFileAdded object:f];
     }];
 end:
     if(CALLBACKARG_PREV_FUN(carg, xfrstatus))
@@ -491,7 +496,7 @@ void buildDirTreeFromHttrack(MyDirectoryElements * dir, NSURL * adress) {
         NSUserNotification* note = [[NSUserNotification alloc] init];
         note.title = [NSString stringWithFormat:@"Téléchargement de %@ terminé.", url];
         [[NSUserNotificationCenter defaultUserNotificationCenter] deliverNotification: note];
-
+        
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             [_delegate coreLogicDownloadDidStop:self];
         }];

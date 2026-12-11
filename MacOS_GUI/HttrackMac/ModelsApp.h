@@ -63,6 +63,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (void) setAlternativeIconPath:(NSString*)path;
 - (MyDirectoryElements*)root;
 - (MyDirectoryElements*)parent;
+- (NSArray<MyDowloadableFile*>*)filesWithExtension:(NSString*)extension;
 @end
 
 @interface MyLinkBidge: NSObject {

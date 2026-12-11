@@ -126,6 +126,7 @@ enum {
     float _zoom_vignettes;
     IBOutlet NSSlider* _vignetteSize;
     NSString*_chemin;
+    NSView* _vignettes_view;
 }
 -(void)mainChangePreview:(NSString*)chemin;
 -(IBAction)zoomVignettes:(id)sender;
