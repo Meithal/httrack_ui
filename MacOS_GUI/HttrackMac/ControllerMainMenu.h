@@ -127,6 +127,7 @@ enum {
     IBOutlet NSSlider* _vignetteSize;
     NSString*_chemin;
     NSView* _vignettes_view;
+//    NSUndoManager* _undo_manager;
 }
 -(void)mainChangePreview:(NSString*)chemin;
 -(IBAction)zoomVignettes:(id)sender;

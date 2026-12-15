@@ -407,10 +407,13 @@ static NSToolbarItem* g_sep;
     float ratio = (_zoom_vignettes - VIG_MIN_ZOOM) / (VIG_MAX_ZOOM - VIG_MIN_ZOOM);
     float vratio = ratio * maxv + minv;
     [_vignetteSize setIntValue:vratio];
+    
+//    _undo_manager = [[NSUndoManager alloc] init];
 }
 -(void)dealloc {
     [_fond release];
     [[NSNotificationCenter defaultCenter] removeObserver:self];
+//    [_undo_manager release];
     
     [super dealloc];
 }
@@ -436,6 +439,7 @@ static NSToolbarItem* g_sep;
     }
     if(![[[file name] pathExtension] isEqualToString:@"html"])
         return;
+        
     NSUInteger i = [[dir filesWithExtension:@"html"] indexOfObject:file];
     
     int line_width = (VIG_WIDTH*_zoom_vignettes + 16) * floor([self frame].size.width/(VIG_WIDTH*_zoom_vignettes + 16));
@@ -508,7 +512,17 @@ static NSToolbarItem* g_sep;
         [self mainChangePreview:_chemin];
 }
 -(void)mainChangePreview:(NSString*)chemin {
+
     if(_chemin != chemin) {
+        [[[self window] undoManager] registerUndoWithTarget:self selector:@selector(mainChangePreview:) object:_chemin];
+        NSString*t;
+        if([[[self window] undoManager] isUndoing]) {
+            t =[NSString stringWithFormat:@"Navigate to %@", [chemin lastPathComponent]];
+        } else {
+            t =[NSString stringWithFormat:@"Navigate to %@", [_chemin lastPathComponent]];
+        }
+        [[[self window] undoManager] setActionName:t];
+
         [_chemin release];
         _chemin = [chemin copy];
     }
@@ -531,6 +545,8 @@ static NSToolbarItem* g_sep;
     BOOL isDir;
     if(![[NSFileManager defaultManager] fileExistsAtPath:chemin isDirectory:&isDir])
         return;
+    
+
     
     if (isDir) {
         if(@available(macOS 10.15, *)) {
