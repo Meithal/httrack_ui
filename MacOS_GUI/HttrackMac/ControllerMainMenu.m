@@ -407,6 +407,7 @@ static NSToolbarItem* g_sep;
     float ratio = (_zoom_vignettes - VIG_MIN_ZOOM) / (VIG_MAX_ZOOM - VIG_MIN_ZOOM);
     float vratio = ratio * maxv + minv;
     [_vignetteSize setIntValue:vratio];
+    [self updateControlsState:@""];
     
 //    _undo_manager = [[NSUndoManager alloc] init];
 }
@@ -427,6 +428,28 @@ static NSToolbarItem* g_sep;
         
         NSRectFill(dirtyRect);
     }
+}
+-(IBAction)home:(id)sender {
+    [self mainChangePreview:@""];
+}
+-(IBAction)undoredo:(NSSegmentedControl*)sender {
+    switch([sender selectedTag]) {
+        case HTR_CONTROL_UNDO:
+            [sender sendAction:@selector(undo:) to:nil];
+            break;
+        case HTR_CONTROL_REDO:
+            [sender sendAction:@selector(redo:) to:nil];
+            break;
+    }
+}
+-(IBAction)clickVignette:(NSControl*)sender {
+    [self mainChangePreview:[sender identifier]];
+}
+-(void)updateControlsState:(NSString*)chemin {
+    NSUndoManager* um = [[self window] undoManager];
+    [_home setHighlighted:chemin == nil || [chemin isEqualToString:@""]];
+    [_undoredo setEnabled:[um canUndo] forSegment:0];
+    [_undoredo setEnabled:[um canRedo] forSegment:1];
 }
 -(void)onFileAdded:(NSNotification*)n {
     if(_vignettes_view == nil)
@@ -470,8 +493,11 @@ static NSToolbarItem* g_sep;
             __block QLThumbnailRepresentation * thumb = thumbnail;
             [[NSOperationQueue mainQueue] addOperationWithBlock:^{
                 //NSImageView *iv =[NSImageView imageViewWithImage:];
+                if(!_vignettes_view) // possible when quickly clicking on
+                    // several pages
+                    return;
                 NSTextField *tf= [NSTextField labelWithString:[file name]];
-                NSButton*iv = [NSButton  buttonWithImage:[thumb NSImage] target:nil action:nil];
+                NSButton*iv = [NSButton buttonWithImage:[thumb NSImage] target:self action:@selector(clickVignette:)];
                 [iv setBezelStyle:NSBezelStyleSmallSquare];
                 
                 [iv setToolTip:[file name]];
@@ -487,7 +513,7 @@ static NSToolbarItem* g_sep;
                 [tf setFrame:NSMakeRect([iv frame].origin.x, [iv frame].origin.y - [tf bounds].size.height, [iv bounds].size.width, [tf bounds].size.height)];
                 [iv setAutoresizingMask:NSViewMaxXMargin | NSViewMinYMargin ];
                 [tf setAutoresizingMask:NSViewMaxXMargin | NSViewMinYMargin ];
-            
+                [iv setIdentifier:[file hd_path]];
             
                 [_vignettes_view addSubview:iv];
                 [_vignettes_view addSubview:tf];
@@ -514,14 +540,21 @@ static NSToolbarItem* g_sep;
 -(void)mainChangePreview:(NSString*)chemin {
 
     if(_chemin != chemin) {
-        [[[self window] undoManager] registerUndoWithTarget:self selector:@selector(mainChangePreview:) object:_chemin];
+        NSUndoManager* um = [[self window] undoManager];
+        [um registerUndoWithTarget:self selector:@selector(mainChangePreview:) object:_chemin];
         NSString*t;
-        if([[[self window] undoManager] isUndoing]) {
-            t =[NSString stringWithFormat:@"Navigate to %@", [chemin lastPathComponent]];
+        if([um isUndoing]) {
+            t =[_chemin lastPathComponent];
         } else {
-            t =[NSString stringWithFormat:@"Navigate to %@", [_chemin lastPathComponent]];
+            t =[chemin lastPathComponent];
         }
-        [[[self window] undoManager] setActionName:t];
+        if(t==nil || [t isEqualToString:@""]) {
+            t=@"home";
+        }
+        [um setActionName:[NSString stringWithFormat:@"Navigate to %@", t]];
+        
+        /// retarde l'action pour qu'on ne soit plus dans un undo/redo state
+        [self performSelector:@selector(updateControlsState:) withObject:chemin afterDelay:0];
 
         [_chemin release];
         _chemin = [chemin copy];
@@ -546,8 +579,6 @@ static NSToolbarItem* g_sep;
     if(![[NSFileManager defaultManager] fileExistsAtPath:chemin isDirectory:&isDir])
         return;
     
-
-    
     if (isDir) {
         if(@available(macOS 10.15, *)) {
             /// TODO: systeme avec webview takeSnapshotWithConfiguration
@@ -570,7 +601,7 @@ static NSToolbarItem* g_sep;
             _vignettes_view = v;
             
             sv = [[NSScrollView alloc] initWithFrame:contentRect];
-            //[sv setDrawsBackground:YES];
+            [sv setDrawsBackground:NO];
             
             MyDirectoryElements* dir = [[ModelsApp fromPath:[NSString stringWithFormat:@"%@/.", _chemin] inArbo:[_logic websites]] parent];
 
@@ -627,7 +658,6 @@ static NSToolbarItem* g_sep;
         [wv setAllowsBackForwardNavigationGestures:YES];
         [wv setAllowsMagnification:YES];
         [wv setAllowsLinkPreview:YES];
-        
         
         [wv loadRequest:[NSURLRequest requestWithURL:[NSURL fileURLWithPath:_chemin]]];
         

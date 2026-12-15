@@ -4,6 +4,8 @@ enum {
     HTR_CONTROL_PLAY = 0,
     HTR_CONTROL_PAUSE,
     HTR_CONTROL_STOP,
+    HTR_CONTROL_UNDO,
+    HTR_CONTROL_REDO,
 };
 @class ProjectsOutlineView;
 @class MonContenuPreview;
@@ -128,6 +130,8 @@ enum {
     NSString*_chemin;
     NSView* _vignettes_view;
 //    NSUndoManager* _undo_manager;
+    IBOutlet NSSegmentedControl*_undoredo;
+    IBOutlet NSControl*_home;
 }
 -(void)mainChangePreview:(NSString*)chemin;
 -(IBAction)zoomVignettes:(id)sender;
