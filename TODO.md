@@ -216,6 +216,7 @@ Taches
 - [ ] Afficher une vue maitresse au lieu de ca
 - [ ] ... La vue maitresse affiche 
 - [ ] ...... le nom du site majeur
+- [ ] ......... Qu'on peut modifier si on a fait une faute de frappe.
 - [ ] ...... son favicon
 - [ ] ...... Son pourcentage d'avancement
 - [ ] ...... la date de sa derniere mise à jour

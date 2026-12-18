@@ -76,26 +76,33 @@ static NSToolbarItem* g_sep;
     if(style == nil) { /// premier demarrage
         if(@available(macOS 11.0, *)) {
             app_style = APP_STYLE_BIG_SUR;
+        } else if(@available(macOS 10.7, *)) {
+            app_style = APP_STYLE_LION;
+        } else {
+            app_style = APP_STYLE_TIGER;
         }
     } else {
         app_style = [style intValue];
         // securité en cas de retrogradation de machine
-        if(@available(macOS 11.0, *)) {
+        if(@available(macOS 10.7, *)) {
             
         } else {
             app_style = APP_STYLE_TIGER;
         }
     }
 
+    BOOL want_drawer, want_viewtable;
+    want_drawer = (app_style == APP_STYLE_TIGER || app_style == APP_STYLE_LION);
+    want_viewtable = (app_style == APP_STYLE_LION || app_style == APP_STYLE_BIG_SUR);
     /// Instantie le projects outline dans un drawer
-    if(app_style == APP_STYLE_TIGER) {
-        ///
+    if(want_drawer) {
         [_myParentWindow setStyleMask:[_myParentWindow styleMask] & ~NSWindowStyleMaskFullSizeContentView];
-
-        CGSize pdsize = _projectsOutlineScrollView.frame.size;
-        _drawerProjets = [[NSDrawer alloc] initWithContentSize:pdsize preferredEdge:NSRectEdgeMinX];
-        [_drawerProjets setParentWindow:_myParentWindow];
-        [_drawerProjets setMinContentSize:CGSizeMake(pdsize.width/2, pdsize.height)];
+        if(_drawerProjets == nil) {
+            CGSize pdsize = _projectsOutlineScrollView.frame.size;
+            _drawerProjets = [[NSDrawer alloc] initWithContentSize:pdsize preferredEdge:NSRectEdgeMinX];
+            [_drawerProjets setParentWindow:_myParentWindow];
+            [_drawerProjets setMinContentSize:CGSizeMake(pdsize.width/2, pdsize.height)];
+        }
         [_drawerProjets setContentView:_projectsOutlineScrollView];
         [_drawerProjets open];
         if(@available(macOS 15.0, *)) {
@@ -118,7 +125,11 @@ static NSToolbarItem* g_sep;
                 [_mainSplitViewController removeSplitViewItem:svi];
             }
         }
-    } else if (app_style == APP_STYLE_BIG_SUR) {
+        if(@available(macOS 11.0, *)) {
+            [_projectsOutlineView setStyle:NSTableViewStylePlain];
+        }
+        [_projectsOutlineView setHeaderView:[[[NSTableHeaderView alloc] init] autorelease] ];
+    } else {
         /// Instantie un SplitViewController si on le supporte
         if(@available(macOS 11.0, *)) {
             [_drawerProjets close];
@@ -126,9 +137,7 @@ static NSToolbarItem* g_sep;
             
             if(_mainSplitViewController == nil) {
                 _mainSplitViewController = [[NSSplitViewController alloc] init];
-                
                 _sidebarvc = [[NSViewController alloc] init];
-                
                 _centervc = [[NSViewController alloc] init];
                 
                 //[root addSubview:mainSplitViewController];
@@ -143,10 +152,16 @@ static NSToolbarItem* g_sep;
             NSSplitViewItem* centervcsvi = [NSSplitViewItem contentListWithViewController:_centervc];
             [_mainSplitViewController addSplitViewItem:sidebarsvi];
             [_mainSplitViewController addSplitViewItem:centervcsvi];
+            
             [_myParentWindow setContentViewController:_mainSplitViewController];
-        } else {
-            assert(0 && "should never happen");
+            [_projectsOutlineView setStyle:NSTableViewStyleSourceList];
+            [_projectsOutlineView setHeaderView:nil];
         }
+    }
+    if(want_viewtable) {
+        [_projectsOutlineView switchTo:APP_STYLE_LION];
+    } else {
+        [_projectsOutlineView switchTo:APP_STYLE_TIGER];
     }
 }
 #pragma mark drawer des projets
@@ -259,8 +274,6 @@ static NSToolbarItem* g_sep;
     [[NSAlert alertWithError:error] runModal];
 }
 - (IBAction)httrDowloadButton:(NSButton *)sender {
-//    NSLog(@"Push %@", [self.httrSiteUrl stringValue]);
-    
     [self changeWindowSubtitle:[[self httrSiteUrl] stringValue]];
     //[self.coreLogic indexOfDownloadedSites];
     [_logic
@@ -801,7 +814,53 @@ static NSToolbarItem* g_sep;
     else
         return item.directories.count + item.files.count;
 }
+- (id)outlineView:(NSOutlineView *)outlineView child:(NSInteger)index ofItem:(nullable MyDirectoryElements*)item {
+    if(item == nil)
+        return [_logic.websites.directories objectAtIndex:index];
+    else {
+        if(index < [[item directories] count])
+            return [[item directories] objectAtIndex:index];
+        else
+            return [[item files] objectAtIndex:index - [[item directories] count]];
+    }
+}
+#pragma mark NSOutlineViewDelegate
+- (BOOL) outlineView:(NSOutlineView *) outlineView
+         isGroupItem:(MyDirectoryElements *) item
+{
+    if([item class] != [MyDirectoryElements class])
+        return NO;
+    return item.depth < 2;
+}
+- (void) outlineViewSelectionDidChange:(NSNotification *) notification
+{
+    if([[notification userInfo] objectForKey:@"NSTableViewCurrentRowSelectionUserInfoKey"] == nil)
+        return;
+    
+    NSIndexSet* ids = (NSIndexSet*)[[notification userInfo] objectForKey: @"NSTableViewCurrentRowSelectionUserInfoKey"];
+    if([ids count] < 1)
+        return;
+    
+    if(_current_selection != ids) {
+        [_current_selection release];
+        _current_selection = [ids copy];
+    }
+    
+    NSUInteger idx =[ids firstIndex];
+    ProjectsOutlineView* ov = [notification object];
+    
+    MyDowloadableFile* orow = [ov itemAtRow:idx ];
+    [ov.mainController.contenuPreview mainChangePreview:[orow hd_path]];
+}
+- (NSString *)outlineView:(NSOutlineView *)outlineView toolTipForCell:(NSCell *)cell rect:(NSRectPointer)rect tableColumn:(nullable NSTableColumn *)tableColumn item:(id)item mouseLocation:(NSPoint)mouseLocation {
+    return @"todo"; // TODO: faire ca pour la V1
+}
+-(NSIndexSet*)selection {
+    return _current_selection;
+}
+@end
 
+@implementation ProjectsDataSourceTiger
 - (nullable id)outlineView:(NSOutlineView *)outlineView objectValueForTableColumn:(nullable NSTableColumn *)tableColumn byItem:(nullable MyDirectoryElements *)item {
     if(item == nil) return @"nil";
     
@@ -809,11 +868,11 @@ static NSToolbarItem* g_sep;
         if([tableColumn.identifier isEqualToString:@"PageName"])
             return item.name;
         else if(([tableColumn.identifier isEqualToString:@"Avancement"]))
-            return [NSNumber numberWithFloat:item.avancement];
+            return [NSNumber numberWithFloat:[item avancement]];
         else if([tableColumn.identifier isEqualToString:@"Icone"]) {
             NSImage * im;
             if(item.alternativeIconPath) {
-                im = [[NSImage alloc] initByReferencingFile:item.alternativeIconPath];
+                im = [[NSImage alloc] initByReferencingFile:[item alternativeIconPath]];
                 [im autorelease];
             } else {
                 im = [NSImage imageNamed:NSImageNameFolder];
@@ -836,62 +895,68 @@ static NSToolbarItem* g_sep;
         else raise(42);
     }
 }
+@end
 
-- (id)outlineView:(NSOutlineView *)outlineView child:(NSInteger)index ofItem:(nullable MyDirectoryElements*)item {
-    if(item == nil)
-        return [_logic.websites.directories objectAtIndex:index];
-    else {
-        if(index < [[item directories] count])
-            return [[item directories] objectAtIndex:index];
-        else
-            return [[item files] objectAtIndex:index - [[item directories] count]];
-    }
-}
-
-#pragma mark NSOutlineViewDelegate
-- (BOOL) outlineView:(NSOutlineView *) outlineView
-         isGroupItem:(MyDirectoryElements *) item
-{
-    if([item class] != [MyDirectoryElements class])
-        return NO;
-    return item.depth < 2;
-}
-
-- (void) outlineViewSelectionDidChange:(NSNotification *) notification
-{
-    if([[notification userInfo] objectForKey:@"NSTableViewCurrentRowSelectionUserInfoKey"] == nil)
-        return;
+@implementation ProjectsDataSourceLion
+- (nullable NSView *)outlineView:(NSOutlineView *)outlineView viewForTableColumn:(nullable NSTableColumn *)tableColumn item:(id)item {
+    if(item == nil) return nil;
     
-    NSIndexSet* ids = (NSIndexSet*)[[notification userInfo] objectForKey: @"NSTableViewCurrentRowSelectionUserInfoKey"];
-    if([ids count] < 1)
-        return;
-    
-    if(_current_selection != ids) {
-        [_current_selection release];
-        _current_selection = [ids copy];
+    if(tableColumn == nil) { // group row
+        NSTextField* tf = [NSTextField labelWithString: [item name]];
+        //NSTableCellView* cv= [outlineView makeViewWithIdentifier:[tableColumn identifier] owner:self];
+        
+        NSTableRowView*rv= [[NSTableRowView alloc] init];
+        [rv addSubview:tf];
+        return [rv autorelease];
     }
     
-    NSUInteger idx =[ids firstIndex];
-    
-    MyDowloadableFile* orow = [((ProjectsOutlineView*)notification.object) itemAtRow:idx ];
-//    if([orow class] == [MyDowloadableFile class]) { // fichier
-        [((ProjectsOutlineView*)[notification object]).mainController.contenuPreview mainChangePreview:orow.hd_path];
-//    } else { // repertoire
-//        /// TODO: vue maitresse si répertoire
-//    }
-}
-
-- (NSString *)outlineView:(NSOutlineView *)outlineView toolTipForCell:(NSCell *)cell rect:(NSRectPointer)rect tableColumn:(nullable NSTableColumn *)tableColumn item:(id)item mouseLocation:(NSPoint)mouseLocation {
-    return @"todo"; // TODO: faire ca pour la V1
-}
--(NSIndexSet*)selection {
-    return _current_selection;
+    if([item class] == MyDirectoryElements.class) {
+        NSTableCellView* cv= [outlineView makeViewWithIdentifier:[tableColumn identifier] owner:self];
+        MyDirectoryElements*it = item;
+        if([tableColumn.identifier isEqualToString:@"PageName"])
+            return [NSTextField labelWithString: [[[it name] copy] autorelease]];
+        else if(([tableColumn.identifier isEqualToString:@"Avancement"])) {
+            NSProgressIndicator*pi_ =[[NSProgressIndicator alloc] init];
+            [pi_ setMinValue:0]; [pi_ setMaxValue:100]; [pi_ setDoubleValue:[it avancement]*100];
+            return [pi_ autorelease];
+        }
+        else if([tableColumn.identifier isEqualToString:@"Icone"]) {
+            NSImage * im;
+            if([it alternativeIconPath]) {
+                im = [[NSImage alloc] initByReferencingFile:[it alternativeIconPath]];
+                [im autorelease];
+            } else {
+                im = [NSImage imageNamed:NSImageNameFolder];
+            }
+            
+            return [NSImageView imageViewWithImage:im];
+        }
+        else raise(42);
+    } else if ([item class] == MyDowloadableFile.class) {
+        MyDowloadableFile * item_cast = (MyDowloadableFile*)item;
+        if([tableColumn.identifier isEqualToString:@"PageName"])
+            return [NSTextField labelWithString: [[[item_cast name] copy] autorelease]];
+        else if([tableColumn.identifier isEqualToString:@"Avancement"]) {
+            //return  [NSNumber numberWithFloat:item_cast.avancement];
+            NSProgressIndicator*pi_ =[[NSProgressIndicator alloc] init];
+            [pi_ setMinValue:0]; [pi_ setMaxValue:100]; [pi_ setDoubleValue:[item_cast avancement]*100];
+            return [pi_ autorelease];
+        }
+        else if([tableColumn.identifier isEqualToString:@"Icone"]) {
+            NSImage * im = [[NSImage alloc] initByReferencingFile:item_cast.hd_path];
+            return [NSImageView imageViewWithImage:[im autorelease]];
+        }
+        else raise(42);
+    }
 }
 @end
 
 #pragma mark ProjectsOutlineView
 @implementation ProjectsOutlineView
 -(void)awakeFromNib{
+    //NSScrollView*sv = [[self superview] superview];
+    //[sv setScrollerStyle:NSScrollerStyleLegacy];
+    
     [self reloadData];
     
 }
@@ -929,6 +994,26 @@ static NSToolbarItem* g_sep;
         [[NSWorkspace sharedWorkspace] openURL:[NSURL fileURLWithPath:[[self itemAtRow:i] hd_path]]];
 
     }
+}
+-(void)switchTo:(enum APP_STYLE)style {
+    switch (style) {
+        case APP_STYLE_TIGER:
+            [self setDelegate:_tiger_delegate];
+            [self setDataSource:_tiger_delegate];
+            break;
+        case APP_STYLE_LION:
+        case APP_STYLE_BIG_SUR:
+        default:
+            [self setDelegate:_lion_delegate];
+            [self setDataSource:_lion_delegate];
+            break;
+    }
+    [self reloadData];
+    [self setNeedsDisplay:YES];
+}
+-(void)drawRow:(NSInteger)row clipRect:(NSRect)clipRect{
+    /// Ne fait rien mais nécessaire quand on passe de Tiger a Lion
+    [super drawRow:row clipRect:clipRect];
 }
 @end
 
@@ -1018,7 +1103,12 @@ static NSToolbarItem* g_sep;
     } else {
         [_radioBigSur setTitle:[NSString stringWithFormat:@"%@ - available from Big Sur", [_radioBigSur title]]];
         [_radioBigSur setEnabled:NO];
-        [_radioBigSur sizeToFit];
+    }
+    if(@available(macOS 10.7, *)) {
+        
+    } else {
+        [_radioLion setTitle:[NSString stringWithFormat:@"%@ - available from Lion", [_radioLion title]]];
+        [_radioLion setEnabled:NO];
     }
     [self updateState];
 }
@@ -1051,18 +1141,9 @@ static NSToolbarItem* g_sep;
     
     /// Ici ce n'est pas trop grave si rien n'est defini pour cette preference can nil est converti vers 0
     enum APP_STYLE style = (int)[_defaults integerForKey:PREFERENCE_app_style];
-    switch (style) {
-        case APP_STYLE_TIGER:
-            [_radioTiger setState:YES];
-            [_radioBigSur setState:NO];
-            break;
-        case APP_STYLE_BIG_SUR:
-            [_radioTiger setState:NO];
-            [_radioBigSur setState:YES];
-            break;
-        default:
-            break;
-    }
+    [_radioTiger setState:(style == APP_STYLE_TIGER)];
+    [_radioLion setState:(style == APP_STYLE_LION)];
+    [_radioBigSur setState:(style == APP_STYLE_BIG_SUR)];
 }
 - (NSInteger)numberOfRowsInTableView:(NSTableView *)tableView {
     return [_changedAutocompletions count];
@@ -1133,7 +1214,15 @@ static NSToolbarItem* g_sep;
     [_defaults setInteger:APP_STYLE_TIGER forKey:PREFERENCE_app_style];
     [_defaults synchronize];
     [self updateState];
-    [_cmm changeMainAppearance]; // buggué pour l'instant
+    [_cmm changeMainAppearance];
+}
+-(IBAction)setLion:(id)sender {
+    if(@available(macOS 10.7, *)) {
+        [_defaults setInteger:APP_STYLE_LION forKey:PREFERENCE_app_style];
+        [_defaults synchronize];
+    }
+    [self updateState];
+    [_cmm changeMainAppearance];
 }
 -(IBAction)setBigsur:(id)sender {
     if(@available(macOS 11.0, *)) {

@@ -21,7 +21,8 @@ enum {
     
     enum APP_STYLE {
         APP_STYLE_TIGER,
-        APP_STYLE_BIG_SUR,
+        APP_STYLE_LION, /// view based tables and outlines
+        APP_STYLE_BIG_SUR, /// splitviewcontroller instead of drawers
     } _style;
 
     /// La partie gauche avec le listing des projets
@@ -107,19 +108,26 @@ enum {
 
 @interface ProjectsDataSource: NSObject<NSOutlineViewDataSource, NSOutlineViewDelegate>
 {
-    //IBOutlet AppDelegate *_delegate;
     IBOutlet CoreLogic* _logic;
-    
     NSIndexSet* _current_selection;
 }
 -(NSIndexSet*)selection;
 @end
-
+@interface ProjectsDataSourceLion: ProjectsDataSource {
+}
+@end
+@interface ProjectsDataSourceTiger: ProjectsDataSource {
+}
+@end
 @interface ProjectsOutlineView: NSOutlineView<NSMenuItemValidation>
 {
     IBOutlet ControllerMainMenu* _mainController;
+    IBOutlet ProjectsDataSource* _delegate;
+    IBOutlet ProjectsDataSourceTiger* _tiger_delegate;
+    IBOutlet ProjectsDataSourceLion* _lion_delegate;
 }
 -(ControllerMainMenu*)mainController;
+-(void)switchTo:(enum APP_STYLE)style;
 @end
 
 @interface MonContenuPreview: NSView<WKUIDelegate, WKNavigationDelegate> {
@@ -167,6 +175,7 @@ enum {
     NSMutableArray* _changedAutocompletions;
     
     IBOutlet NSButton* _radioTiger;
+    IBOutlet NSButton* _radioLion;
     IBOutlet NSButton* _radioBigSur;
     
     IBOutlet NSButton* _deletaAllAutocompleteButton;

@@ -4,8 +4,6 @@
 //
 //  Created by ivo on 13/02/2026.
 //
-#include <printf.h>
-
 #if defined(__clang__) /** we are using gcc only to check compatibility with objective-c v1, do not fill the error log with system headers incompatibilities */
 #import <Foundation/Foundation.h>
 #endif
