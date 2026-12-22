@@ -113,11 +113,9 @@ enum {
 }
 -(NSIndexSet*)selection;
 @end
-@interface ProjectsDataSourceLion: ProjectsDataSource {
-}
+@interface ProjectsDataSourceLion: ProjectsDataSource {}
 @end
-@interface ProjectsDataSourceTiger: ProjectsDataSource {
-}
+@interface ProjectsDataSourceTiger: ProjectsDataSource {}
 @end
 @interface ProjectsOutlineView: NSOutlineView<NSMenuItemValidation>
 {
@@ -140,13 +138,13 @@ enum {
 //    NSUndoManager* _undo_manager;
     IBOutlet NSSegmentedControl*_undoredo;
     IBOutlet NSControl*_home;
+    BOOL _isFullHeight;
 }
 -(void)mainChangePreview:(NSString*)chemin;
 -(IBAction)zoomVignettes:(id)sender;
 @end
 
-@interface MyToolbarStatsButton: NSToolbarItem<NSWindowDelegate> {
-}
+@interface MyToolbarStatsButton: NSToolbarItem<NSWindowDelegate> {}
 @end
 
 /// Les stats de httrack (backing)
@@ -162,7 +160,6 @@ enum {
     IBOutlet CoreLogic* core_logic;
 }
 @end
-
 
 @interface SettingsController: NSObject<NSTableViewDataSource, NSTableViewDelegate, NSWindowDelegate> {
     NSUserDefaults *_defaults;
@@ -188,6 +185,5 @@ enum {
 @end
 
 @interface MainToolbarDelegate: NSObject <NSToolbarDelegate>
-
 @end
 NS_ASSUME_NONNULL_END

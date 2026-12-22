@@ -140,8 +140,6 @@ static NSToolbarItem* g_sep;
                 _sidebarvc = [[NSViewController alloc] init];
                 _centervc = [[NSViewController alloc] init];
                 
-                //[root addSubview:mainSplitViewController];
-                
                 g_sep = [[NSTrackingSeparatorToolbarItem trackingSeparatorToolbarItemWithIdentifier:IDENTIFIER_toolbar_main_separator splitView:[_mainSplitViewController splitView] dividerIndex:0] retain];
                 
                 [_toolbar insertItemWithItemIdentifier:IDENTIFIER_toolbar_main_separator atIndex:1];
@@ -440,6 +438,20 @@ static NSToolbarItem* g_sep;
         [_fond setFill];
         
         NSRectFill(dirtyRect);
+    }
+    if(!_isFullHeight && [[self window] styleMask] & NSWindowStyleMaskFullSizeContentView) {
+        NSRect r = [self frame];
+        r.size.height -= 42;
+        [self setFrameSize:r.size];
+
+        _isFullHeight = YES;
+    }
+    if(_isFullHeight && !([[self window] styleMask] & NSWindowStyleMaskFullSizeContentView)) {
+        NSRect r = [self frame];
+        r.size.height += 42;
+        [self setFrameSize:r.size];
+
+        _isFullHeight = NO;
     }
 }
 -(IBAction)home:(id)sender {
